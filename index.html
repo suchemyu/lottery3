@@ -1,0 +1,2702 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>P-one總部加碼 — 抽發泡錠系統</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg-deep: #0d0b08;
+    --bg-panel: #19150d;
+    --bg-card: #211b10;
+    --bg-card-soft: rgba(255, 255, 255, 0.05);
+    --border-soft: rgba(245, 197, 66, 0.28);
+    --gold-1: #fde68a;
+    --gold-2: #f59e0b;
+    --gold-3: #b45309;
+    --lime-1: #bef264;
+    --lime-2: #84cc16;
+    --text-main: #f8fafc;
+    --text-muted: #d9f99d;
+    --text-dim: #cbd5e1;
+    --danger: #ef4444;
+    --danger-dark: #b91c1c;
+    --emerald-btn: #84cc16;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", system-ui, -apple-system, sans-serif;
+    background: radial-gradient(ellipse 60% 40% at 82% 8%, rgba(132, 204, 22, 0.16) 0%, transparent 58%), radial-gradient(ellipse 65% 42% at 18% 0%, rgba(250, 204, 21, 0.18) 0%, transparent 60%), radial-gradient(circle at 50% 0%, #241b0b 0%, #100c05 55%, #070502 100%);
+    color: var(--text-main);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  #confetti-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  .container {
+    max-width: 1500px;
+    width: 96%;
+    margin: 0 auto;
+    padding: 20px 18px 48px;
+  }
+
+  /* Header */
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    padding: 6px 14px 8px 4px;
+    position: relative;
+  }
+
+  .brand-title-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    line-height: 1.05;
+  }
+
+  .gold-serif {
+    font-family: "Cinzel", "Noto Serif TC", "Georgia", "PMingLiU", "MingLiU", "Songti TC", serif;
+    font-weight: 900;
+    background: linear-gradient(
+      180deg,
+      #fffef0 0%,
+      #fef08a 24%,
+      #f59e0b 52%,
+      #fde047 72%,
+      #b45309 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter:
+      drop-shadow(0 2px 0 rgba(120, 53, 15, 0.95))
+      drop-shadow(0 4px 10px rgba(0, 0, 0, 0.65))
+      drop-shadow(0 0 18px rgba(251, 191, 36, 0.35));
+    letter-spacing: 0.04em;
+  }
+
+  .brand-pone {
+    font-size: clamp(1.85rem, 2.7vw, 2.45rem);
+    letter-spacing: 0.05em;
+  }
+
+  .brand-team {
+    font-size: clamp(1.75rem, 2.5vw, 2.3rem);
+    letter-spacing: 0.06em;
+  }
+
+  .brand-challenge {
+    font-size: clamp(1.75rem, 2.5vw, 2.3rem);
+    letter-spacing: 0.08em;
+  }
+
+  .brand-trophy {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    filter:
+      drop-shadow(0 0 12px rgba(253, 224, 71, 0.72))
+      drop-shadow(0 4px 8px rgba(0, 0, 0, 0.55));
+    transform: translateY(-2px);
+  }
+
+  .brand-divider {
+    width: 100%;
+    max-width: 560px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 1px 0 2px;
+  }
+
+  .brand-divider-line {
+    flex: 1;
+    height: 1.5px;
+    background: linear-gradient(90deg, transparent, rgba(253, 224, 71, 0.9), rgba(245, 158, 11, 0.65));
+  }
+
+  .brand-divider-line.right {
+    background: linear-gradient(90deg, rgba(245, 158, 11, 0.65), rgba(253, 224, 71, 0.9), transparent);
+  }
+
+  .brand-divider-ornament {
+    color: #fde047;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    filter: drop-shadow(0 0 6px rgba(253, 224, 71, 0.65));
+    line-height: 1;
+    user-select: none;
+  }
+
+  .brand-sub-main {
+    font-family: "Noto Serif TC", "Microsoft JhengHei", "PingFang TC", serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #fef08a;
+    letter-spacing: 0.08em;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+  }
+
+  .brand-sub-slogan {
+    font-family: "Noto Serif TC", "Microsoft JhengHei", "PingFang TC", serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: rgba(253, 230, 138, 0.78);
+    letter-spacing: 0.18em;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+  }
+
+  .nav-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .nav-btn {
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.08);
+    color: #e2e8f0;
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    font-family: inherit;
+  }
+
+  .nav-btn:hover {
+    background: rgba(255, 255, 255, 0.16);
+    transform: translateY(-1px);
+  }
+
+  .nav-btn.active {
+    background: linear-gradient(135deg, #fde68a, #f59e0b);
+    color: #05261e;
+    border-color: #fde68a;
+    box-shadow: 0 4px 16px rgba(245, 158, 11, 0.35);
+  }
+
+  .sound-btn {
+    border: 1px solid var(--border-soft);
+    background: rgba(16, 185, 129, 0.18);
+    color: var(--gold-1);
+  }
+
+  /* KPI Strip */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .kpi-card {
+    background: linear-gradient(180deg, rgba(38, 29, 14, 0.9), rgba(20, 15, 7, 0.94));
+    border: 1px solid var(--border-soft);
+    border-radius: 16px;
+    padding: 14px 18px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  }
+
+  .kpi-label {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+
+  .kpi-value {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #ffffff;
+  }
+
+  .kpi-value.gold {
+    color: var(--gold-1);
+  }
+
+  .kpi-value small {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-dim);
+  }
+
+  /* Tabs */
+  .tab-panel {
+    display: none;
+  }
+
+  .tab-panel.active {
+    display: block;
+    animation: fadeIn 0.2s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Stage Layout */
+  .stage-grid {
+    display: grid;
+    grid-template-columns: 1.32fr 1fr;
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  .stage-box {
+    background: linear-gradient(160deg, rgba(36, 28, 12, 0.96), rgba(14, 18, 8, 0.98));
+    border: 2px solid rgba(253, 230, 138, 0.55);
+    border-radius: 26px;
+    padding: 34px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stage-badge {
+    display: inline-block;
+    align-self: center;
+    padding: 8px 20px;
+    border-radius: 999px;
+    background: rgba(253, 230, 138, 0.2);
+    border: 1.5px solid rgba(253, 230, 138, 0.6);
+    color: var(--gold-1);
+    font-size: 1.02rem;
+    font-weight: 800;
+    margin-bottom: 14px;
+  }
+
+  .prize-title {
+    font-size: clamp(2.5rem, 3.6vw, 3.35rem);
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    color: #ffffff;
+    text-shadow: 0 3px 16px rgba(0, 0, 0, 0.38);
+  }
+
+  .prize-amount {
+    font-size: clamp(1.75rem, 2.3vw, 2.2rem);
+    font-weight: 900;
+    color: #fef08a;
+    margin-top: 6px;
+    margin-bottom: 24px;
+    text-shadow: 0 2px 10px rgba(245, 158, 11, 0.28);
+  }
+
+  .reel-frame {
+    background: rgba(9, 12, 6, 0.88);
+    border: 2.5px solid rgba(253, 230, 138, 0.55);
+    border-radius: 22px;
+    padding: 36px 22px;
+    min-height: 240px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 26px;
+    box-shadow: inset 0 6px 28px rgba(0, 0, 0, 0.5);
+  }
+
+  .reel-frame.winner-glow {
+    border-color: #fde047;
+    box-shadow: 0 0 32px rgba(250, 204, 21, 0.45), inset 0 6px 24px rgba(0, 0, 0, 0.35);
+    background: radial-gradient(circle at center, rgba(245, 158, 11, 0.16), rgba(2, 24, 19, 0.82));
+  }
+
+  .reel-hint {
+    font-size: 1.08rem;
+    font-weight: 600;
+    color: #bbf7d0;
+    margin-bottom: 12px;
+  }
+
+  .reel-name {
+    font-size: clamp(3.3rem, 5.2vw, 4.7rem);
+    font-weight: 900;
+    color: #fef08a;
+    letter-spacing: 0.09em;
+    line-height: 1.12;
+    word-break: break-word;
+    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+  }
+
+  .reel-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 12px;
+    min-height: 30px;
+  }
+
+  .meta-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-size: 1.22rem;
+    font-weight: 800;
+    background: rgba(16, 185, 129, 0.28);
+    border: 1.5px solid rgba(110, 231, 183, 0.65);
+    color: #ecfdf5;
+  }
+
+  .meta-pill.coach {
+    background: rgba(245, 158, 11, 0.18);
+    border-color: rgba(253, 230, 138, 0.5);
+    color: var(--gold-1);
+  }
+
+  .stage-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+  }
+
+  .btn {
+    border: none;
+    border-radius: 14px;
+    padding: 12px 22px;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.16s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .btn:disabled {
+    opacity: 0.48;
+    cursor: not-allowed;
+    transform: none !important;
+  }
+
+  .btn-gold {
+    background: linear-gradient(135deg, #fef08a, #f59e0b);
+    color: #062b22;
+    font-size: 1.32rem;
+    padding: 16px 46px;
+    box-shadow: 0 8px 24px rgba(245, 158, 11, 0.42);
+  }
+
+  .btn-gold:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(245, 158, 11, 0.5);
+  }
+
+  .btn-emerald {
+    background: linear-gradient(135deg, #bef264, #84cc16);
+    color: #1a2e05;
+  }
+
+  .btn-emerald:hover:not(:disabled) {
+    background: #a3e635;
+  }
+
+  .btn-outline {
+    background: rgba(255, 255, 255, 0.1);
+    color: #f8fafc;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+  }
+
+  .btn-outline:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.18);
+  }
+
+  .btn-danger {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: #ffffff;
+  }
+
+  .btn-danger:hover:not(:disabled) {
+    background: linear-gradient(135deg, #f87171, #ef4444);
+  }
+
+  .btn-sm {
+    padding: 7px 12px;
+    font-size: 0.85rem;
+    border-radius: 10px;
+  }
+
+  /* Prize selector strip */
+  .prize-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+    gap: 8px;
+    margin-top: 20px;
+  }
+
+  .step-chip {
+    padding: 11px 8px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    font-size: 0.94rem;
+    line-height: 1.4;
+    font-weight: 700;
+    color: #e2e8f0;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .step-chip.current {
+    border-color: var(--gold-1);
+    background: rgba(245, 158, 11, 0.22);
+    color: #ffffff;
+    font-weight: 700;
+  }
+
+  .step-chip.done {
+    border-color: rgba(110, 231, 183, 0.55);
+    background: rgba(16, 185, 129, 0.2);
+    color: #d1fae5;
+  }
+
+  /* Winners Board */
+  .panel-card {
+    background: linear-gradient(180deg, rgba(30, 23, 10, 0.94), rgba(15, 12, 6, 0.96));
+    border: 1px solid var(--border-soft);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.24);
+  }
+
+  .panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .panel-title {
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: #fef08a;
+  }
+
+  .badge-soft {
+    font-size: 0.76rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.22);
+    color: var(--text-muted);
+    border: 1px solid rgba(110, 231, 183, 0.35);
+  }
+
+  .board-tools {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .board-tools .full {
+    grid-column: 1 / -1;
+  }
+
+  .winner-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .winner-item {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1.5px solid rgba(255, 255, 255, 0.2);
+    border-radius: 16px;
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .winner-item.filled {
+    background: linear-gradient(90deg, rgba(245, 158, 11, 0.24), rgba(16, 185, 129, 0.18));
+    border-color: rgba(253, 230, 138, 0.75);
+    box-shadow: 0 4px 16px rgba(245, 158, 11, 0.15);
+  }
+
+  .w-left {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .w-prize {
+    font-size: 1.15rem;
+    font-weight: 900;
+    color: #fef08a;
+  }
+
+  .w-amount {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: #bbf7d0;
+  }
+
+  .w-right {
+    text-align: right;
+  }
+
+  .w-name {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: #ffffff;
+    letter-spacing: 0.04em;
+  }
+
+  .w-sub {
+    font-size: 0.96rem;
+    font-weight: 600;
+    color: #e2e8f0;
+    margin-top: 3px;
+  }
+
+  .w-empty {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: rgba(226, 232, 240, 0.65);
+  }
+
+  /* Regional Stats */
+  .region-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .reg-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 10px 12px;
+    text-align: center;
+  }
+
+  .reg-name {
+    font-size: 0.98rem;
+    color: #bbf7d0;
+    font-weight: 800;
+  }
+
+  .reg-count {
+    font-size: 1.45rem;
+    font-weight: 900;
+    color: #ffffff;
+    margin-top: 4px;
+  }
+
+  .reg-sub {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--gold-1);
+    margin-top: 3px;
+  }
+
+  /* Management Tab */
+  .mgmt-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 18px;
+  }
+
+  label {
+    display: block;
+    font-size: 0.86rem;
+    color: var(--text-muted);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  input[type="text"],
+  input[type="number"],
+  select,
+  textarea {
+    width: 100%;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(16, 13, 8, 0.82);
+    color: #ffffff;
+    padding: 10px 12px;
+    font-size: 0.94rem;
+    font-family: inherit;
+    outline: none;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--gold-1);
+    box-shadow: 0 0 0 2px rgba(253, 230, 138, 0.2);
+  }
+
+  textarea {
+    min-height: 126px;
+    resize: vertical;
+    line-height: 1.45;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .table-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .search-box {
+    max-width: 320px;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    max-height: 460px;
+    overflow-y: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+  }
+
+  th {
+    position: sticky;
+    top: 0;
+    background: #2b210e;
+    color: var(--gold-1);
+    text-align: left;
+    padding: 11px 12px;
+    font-weight: 800;
+    border-bottom: 1px solid rgba(253, 230, 138, 0.3);
+    z-index: 2;
+  }
+
+  td {
+    padding: 9px 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    color: #f1f5f9;
+  }
+
+  tr:nth-child(even) td {
+    background: rgba(255, 255, 255, 0.025);
+  }
+
+  .status-pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  .status-ok {
+    background: rgba(16, 185, 129, 0.22);
+    color: #a7f3d0;
+  }
+
+  .status-won {
+    background: rgba(245, 158, 11, 0.25);
+    color: var(--gold-1);
+  }
+
+  .status-off {
+    background: rgba(239, 68, 68, 0.22);
+    color: #fecaca;
+  }
+
+  /* Region Management */
+  .region-mgmt-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+
+  .region-mgmt-bar input[type="text"] {
+    max-width: 260px;
+  }
+
+  .region-chips-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .region-chip-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.18);
+    border: 1px solid rgba(110, 231, 183, 0.4);
+    color: #e2e8f0;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  .region-chip-del {
+    border: none;
+    background: rgba(239, 68, 68, 0.28);
+    color: #fecaca;
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    transition: background 0.15s ease;
+  }
+
+  .region-chip-del:hover {
+    background: #ef4444;
+    color: #ffffff;
+  }
+
+  /* Settings Tab */
+  .settings-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  .setting-item {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    padding: 14px;
+    position: relative;
+  }
+
+  .setting-item-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .setting-item-head label {
+    margin-bottom: 0;
+  }
+
+  .prize-del-btn {
+    border: none;
+    background: rgba(239, 68, 68, 0.25);
+    color: #fecaca;
+    padding: 3px 9px;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+
+  .prize-del-btn:hover {
+    background: #ef4444;
+    color: #ffffff;
+  }
+
+  .prize-add-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 16px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(110, 231, 183, 0.3);
+  }
+
+  .prize-add-bar input[type="text"] {
+    max-width: 240px;
+  }
+
+  .prize-add-bar input[type="number"] {
+    max-width: 150px;
+  }
+
+  .prize-add-bar select {
+    max-width: 100px;
+  }
+
+  /* Toast */
+  #toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #1a2e05;
+    color: #fde68a;
+    border: 1px solid #fde68a;
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.25s ease;
+    z-index: 10000;
+  }
+
+  #toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  @media (max-width: 960px) {
+    .stage-grid, .mgmt-grid {
+      grid-template-columns: 1fr;
+    }
+    .kpi-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .form-row {
+      grid-template-columns: 1fr;
+    }
+    .reel-name {
+      font-size: 2.3rem;
+    }
+  }
+
+  /* ===== Tablet & Landscape Single-Screen Optimization ===== */
+  @media (max-width: 1366px), (max-height: 920px) {
+    .container {
+      width: 98%;
+      padding: 10px 14px 20px;
+    }
+
+    header {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: nowrap;
+    }
+
+    .brand {
+      gap: 2px;
+      padding: 0 8px 0 2px;
+    }
+
+    .brand-title-row {
+      gap: 6px;
+      flex-wrap: nowrap;
+    }
+
+    .brand-pone {
+      font-size: clamp(1.25rem, 2vw, 1.7rem);
+    }
+
+    .brand-team,
+    .brand-challenge {
+      font-size: clamp(1.2rem, 1.9vw, 1.6rem);
+    }
+
+    .brand-trophy {
+      width: 28px;
+      height: 28px;
+      transform: translateY(-1px);
+    }
+
+    .brand-divider {
+      display: none;
+    }
+
+    .brand-sub-main {
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-sub-slogan {
+      display: none;
+    }
+
+    .nav-bar {
+      gap: 5px;
+      flex-wrap: nowrap;
+      flex-shrink: 0;
+    }
+
+    .nav-btn {
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      white-space: nowrap;
+    }
+
+    .kpi-grid {
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .kpi-card {
+      padding: 8px 12px;
+      border-radius: 12px;
+    }
+
+    .kpi-label {
+      font-size: 0.72rem;
+      margin-bottom: 2px;
+    }
+
+    .kpi-value {
+      font-size: 1.25rem;
+    }
+
+    .kpi-value small {
+      font-size: 0.78rem;
+    }
+
+    .stage-grid {
+      grid-template-columns: 1.38fr 1fr;
+      gap: 14px;
+    }
+
+    .stage-box {
+      border-radius: 20px;
+      padding: 16px 18px 14px;
+    }
+
+    .stage-badge {
+      padding: 4px 14px;
+      font-size: 0.85rem;
+      margin-bottom: 6px;
+    }
+
+    .prize-title {
+      font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+    }
+
+    .prize-amount {
+      font-size: clamp(1.2rem, 1.8vw, 1.55rem);
+      margin-top: 2px;
+      margin-bottom: 12px;
+    }
+
+    .reel-frame {
+      min-height: 148px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      border-radius: 16px;
+    }
+
+    .reel-hint {
+      font-size: 0.88rem;
+      margin-bottom: 6px;
+    }
+
+    .reel-name {
+      font-size: clamp(2.4rem, 4.2vw, 3.4rem);
+    }
+
+    .reel-meta {
+      margin-top: 6px;
+      min-height: 24px;
+    }
+
+    .meta-pill {
+      padding: 4px 12px;
+      font-size: 0.92rem;
+    }
+
+    .btn-gold {
+      font-size: 1.12rem;
+      padding: 11px 34px;
+    }
+
+    .stage-actions .btn {
+      padding: 10px 22px;
+      font-size: 0.96rem;
+    }
+
+    .prize-steps {
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .step-chip {
+      padding: 6px 4px;
+      font-size: 0.78rem;
+      line-height: 1.3;
+      border-radius: 10px;
+    }
+
+    .panel-card {
+      padding: 14px;
+      border-radius: 16px;
+    }
+
+    .panel-header {
+      margin-bottom: 8px;
+    }
+
+    .panel-title {
+      font-size: 1.12rem;
+    }
+
+    .board-tools {
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .board-tools .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.78rem;
+    }
+
+    .winner-list {
+      gap: 7px;
+    }
+
+    .winner-item {
+      padding: 9px 12px;
+      border-radius: 12px;
+      gap: 8px;
+    }
+
+    .w-prize {
+      font-size: 0.94rem;
+    }
+
+    .w-amount {
+      font-size: 0.8rem;
+    }
+
+    .w-name {
+      font-size: 1.15rem;
+    }
+
+    .w-sub {
+      font-size: 0.8rem;
+    }
+
+    .w-empty {
+      font-size: 0.88rem;
+    }
+  }
+
+  /* Extra safeguard for narrower tablets / iPad split or portrait-ish widths */
+  @media (max-width: 1100px) and (min-width: 961px) {
+    header {
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+    .nav-bar {
+      flex-wrap: wrap;
+    }
+  }
+
+  /* Small adjustment for portrait mobile / tablet <= 960px */
+  @media (max-width: 960px) {
+    header {
+      flex-wrap: wrap;
+    }
+    .nav-bar {
+      flex-wrap: wrap;
+    }
+    .stage-grid, .mgmt-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+
+  .brand-pill-lime {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #bef264, #65a30d);
+    color: #0d1604;
+    font-size: 0.9rem;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    box-shadow: 0 2px 12px rgba(132, 204, 22, 0.35);
+    white-space: nowrap;
+  }
+
+  .reminder-bar {
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 18px;
+    border-radius: 16px;
+    background: linear-gradient(90deg, rgba(69, 10, 10, 0.92), rgba(45, 16, 8, 0.92));
+    border: 1.5px solid rgba(253, 224, 71, 0.65);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  }
+
+  .reminder-title {
+    font-size: 1.15rem;
+    font-weight: 900;
+    color: #fde047;
+    white-space: nowrap;
+    padding-right: 14px;
+    border-right: 2px solid rgba(253, 224, 71, 0.5);
+    letter-spacing: 0.08em;
+  }
+
+  .reminder-text {
+    font-size: 1.02rem;
+    font-weight: 800;
+    color: #fef9c3;
+    line-height: 1.4;
+  }
+
+  @media (max-width: 1366px), (max-height: 920px) {
+    .brand-pill-lime {
+      font-size: 0.72rem;
+      padding: 3px 8px;
+    }
+    .reminder-bar {
+      margin-top: 10px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      gap: 10px;
+    }
+    .reminder-title {
+      font-size: 0.92rem;
+      padding-right: 10px;
+    }
+    .reminder-text {
+      font-size: 0.86rem;
+    }
+  }
+
+</style>
+</head>
+<body>
+<canvas id="confetti-canvas"></canvas>
+
+<div class="container">
+  <header>
+    <div class="brand">
+      <div class="brand-title-row">
+        <span class="gold-serif brand-pone">P-one總部加碼</span>        <span class="brand-pill-lime">⚡ LIFTOFF 發泡錠</span>
+              </div>
+      <div class="brand-divider" aria-hidden="true">
+        <span class="brand-divider-line"></span>
+        <span class="brand-divider-ornament">✦ ❧ ✦</span>
+        <span class="brand-divider-line right"></span>
+      </div>
+      <div class="brand-sub-main">每場 5 盒發泡錠</div>
+      <div class="brand-sub-slogan">每月兩場，共 10 盒・中獎即排除不重複</div>
+    </div>
+    <nav class="nav-bar">
+      <button type="button" class="nav-btn sound-btn" id="btn-sound" onclick="toggleSound()">🔊 音效開</button>
+      <button type="button" class="nav-btn" onclick="testSound()">🎵 試聽音效</button>
+      <button type="button" class="nav-btn active" id="nav-stage" onclick="switchTab('stage')">🎯 抽獎主舞台</button>
+      <button type="button" class="nav-btn" id="nav-list" onclick="switchTab('list')">👥 參加者名單管理</button>
+      <button type="button" class="nav-btn" id="nav-settings" onclick="switchTab('settings')">⚙️ 獎項與區域設定</button>
+    </nav>
+  </header>
+
+  <section class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">剩餘可抽 / 有效總人數</div>
+      <div class="kpi-value"><span id="kpi-remain">0</span> <small>/ <span id="kpi-total">0</span> 人</small></div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">已抽出獎項進度</div>
+      <div class="kpi-value"><span id="kpi-drawn">0</span> <small>/ <span id="kpi-prize-total">5</span> 個獎項</small></div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">本場總獎品數</div>
+      <div class="kpi-value gold" id="kpi-pool">5 盒發泡錠</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">已失去其他資格人數</div>
+      <div class="kpi-value"><span id="kpi-excluded">0</span> <small>位已中獎</small></div>
+    </div>
+  </section>
+
+  <!-- Tab 1: Stage -->
+  <section id="tab-stage" class="tab-panel active">
+    <div class="stage-grid">
+      <div class="stage-box">
+        <div class="stage-badge" id="stage-badge">✨ 目前準備抽出</div>
+        <div class="prize-title" id="stage-prize-name">第 1 盒發泡錠</div>
+        <div class="prize-amount" id="stage-prize-amount">Liftoff 發泡錠 1 盒（10錠）</div>
+
+        <div class="reel-frame" id="reel-frame">
+          <div class="reel-hint" id="reel-hint">點擊下方按鈕開始滾動抽獎</div>
+          <div class="reel-name" id="reel-name">準備就緒</div>
+          <div class="reel-meta" id="reel-meta"></div>
+        </div>
+
+        <div class="stage-actions">
+          <button type="button" class="btn btn-gold" id="btn-draw" onclick="startDraw()">🎲 開始抽獎</button>
+          <button type="button" class="btn btn-outline" id="btn-redraw" onclick="redrawCurrentPrize()" style="display:none;">🔄 重抽此獎項</button>
+          <button type="button" class="btn btn-emerald" id="btn-next" onclick="goNextPrize()" style="display:none;">➡️ 下一獎項</button>
+          <button type="button" class="btn btn-danger" id="btn-reset-all" onclick="resetDrawProgress()" style="display:none;">🔁 全部重新抽獎</button>
+        </div>
+
+        <div class="prize-steps" id="prize-steps"></div>
+      </div>
+
+      <aside class="panel-card">
+        <div class="panel-header">
+          <div class="panel-title">🏅 得獎名單牆</div>
+          <span class="badge-soft">即時更新</span>
+        </div>
+
+        <div class="board-tools">
+          <button type="button" class="btn btn-emerald btn-sm" onclick="exportWinnersCSV()">📥 匯出 CSV</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="copyWinnersText()">📋 複製名單</button>
+          <button type="button" class="btn btn-danger btn-sm full" onclick="resetDrawProgress()">🔁 重設抽獎進度（保留名單）</button>
+        </div>
+
+        <div class="winner-list" id="winner-list"></div>
+      </aside>
+    </div>
+
+    <div class="panel-card" style="margin-top: 14px;">
+      <div class="panel-header" style="margin-bottom: 8px;">
+        <div class="panel-title">📊 各區剩餘可抽人數統計</div>
+        <span class="badge-soft" id="region-count-badge">涵蓋 8 大區域</span>
+      </div>
+      <div class="region-grid" id="region-stats"></div>
+    </div>
+  </section>
+
+  <!-- Tab 2: Participants -->
+  <section id="tab-list" class="tab-panel">
+    <div class="mgmt-grid">
+      <div class="panel-card">
+        <div class="panel-header">
+          <div class="panel-title">➕ 新增單筆參加者</div>
+        </div>
+        <div class="form-row">
+          <div>
+            <label for="add-name">參加者姓名 *</label>
+            <input type="text" id="add-name" placeholder="例如：王大明" />
+          </div>
+          <div>
+            <label for="add-region">所屬區域 *</label>
+            <select id="add-region">
+              <option value="台北區">台北區</option>
+              <option value="桃園區">桃園區</option>
+              <option value="樹林區">樹林區</option>
+              <option value="台中海線">台中海線</option>
+              <option value="彰化區">彰化區</option>
+              <option value="彰化二區">彰化二區</option>
+              <option value="台南區">台南區</option>
+              <option value="高雄區">高雄區</option>
+            </select>
+          </div>
+          <div>
+            <label for="add-coach">指導教練</label>
+            <input type="text" id="add-coach" placeholder="例如：陳教練" />
+          </div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-emerald btn-sm" onclick="addSingleParticipant()">➕ 加入名單</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="loadSampleData()">📂 載入範例名單（測試用）</button>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-header">
+          <div class="panel-title">📋 從 Excel 批次貼上名單</div>
+        </div>
+        <label for="bulk-input">格式：每行一位，可用 Excel 複製貼上 3 欄（<strong>姓名 [Tab] 區域 [Tab] 指導教練</strong>）或 2 欄</label>
+        <textarea id="bulk-input" placeholder="王大明	台北區	林教練&#10;陳小美	彰化區	尤教練&#10;張志豪	台中海線	陳教練"></textarea>
+        <div class="btn-row">
+          <button type="button" class="btn btn-gold btn-sm" onclick="importBulk('replace')">🔄 覆蓋現有名單</button>
+          <button type="button" class="btn btn-emerald btn-sm" onclick="importBulk('append')">➕ 追加到現有名單</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="clearAllParticipants()">🗑️ 清空全部名單</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel-card">
+      <div class="table-toolbar">
+        <div class="panel-title">👥 目前參加者清單（<span id="list-count-badge">0</span> 人）</div>
+        <div class="search-box">
+          <input type="text" id="search-input" placeholder="搜尋姓名、區域或指導教練..." oninput="renderParticipantTable()" />
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 64px;">序號</th>
+              <th>參加者姓名</th>
+              <th>所屬區域</th>
+              <th>指導教練</th>
+              <th>抽獎狀態</th>
+              <th style="width: 150px;">操作</th>
+            </tr>
+          </thead>
+          <tbody id="participant-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tab 3: Settings -->
+  <section id="tab-settings" class="tab-panel">
+    <div class="panel-card">
+      <div class="panel-header">
+        <div class="panel-title">⚙️ 發泡錠獎項與數量設定</div>
+        <span class="badge-soft">預設每場 5 盒，可自由新增或調整</span>
+      </div>
+      <div class="prize-add-bar">
+        <select id="new-prize-icon" aria-label="獎項圖示">
+          <option value="🎁">🎁</option>
+          <option value="🏆">🏆</option>
+          <option value="🥇">🥇</option>
+          <option value="🥈">🥈</option>
+          <option value="🥉">🥉</option>
+          <option value="🏅">🏅</option>
+          <option value="🎉">🎉</option>
+          <option value="💎">💎</option>
+        </select>
+        <input type="text" id="new-prize-label" placeholder="新獎項名稱，例如：加碼發泡錠" onkeydown="if(event.key==='Enter') addPrize()" />
+        <input type="number" id="new-prize-amount" placeholder="盒數" min="1" step="1" value="1" onkeydown="if(event.key==='Enter') addPrize()" />
+        <button type="button" class="btn btn-emerald btn-sm" onclick="addPrize()">➕ 新增獎項</button>
+      </div>
+      <div class="settings-grid" id="settings-grid"></div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-gold btn-sm" onclick="savePrizeSettings()">💾 儲存設定</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="restoreDefaultPrizes()">↩️ 恢復預設 5 盒</button>
+      </div>
+    </div>
+
+    <div class="panel-card" style="margin-top: 18px;">
+      <div class="panel-header">
+        <div class="panel-title">📍 區域管理（自訂新增 / 刪除）</div>
+        <span class="badge-soft">同步更新下拉選單與各區統計</span>
+      </div>
+      <div class="region-mgmt-bar">
+        <input type="text" id="new-region-input" placeholder="輸入新區域名稱，例如：新竹區" onkeydown="if(event.key==='Enter') addRegion()" />
+        <button type="button" class="btn btn-emerald btn-sm" onclick="addRegion()">➕ 新增區域</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="restoreDefaultRegions()">↩️ 恢復預設 8 區</button>
+      </div>
+      <div class="region-chips-wrap" id="region-chips-wrap"></div>
+    </div>
+  </section>
+</div>
+
+<div id="toast"></div>
+
+<script>
+  const STORAGE_KEY = 'pone_liftoff_lottery_v1';
+  const DEFAULT_REGIONS = ['台北區', '桃園區', '樹林區', '台中海線', '彰化區', '彰化二區', '台南區', '高雄區'];
+
+  const DEFAULT_PRIZES = [
+    { id: 'b1', label: '第 1 盒發泡錠', icon: '🎁', amount: 1 },
+    { id: 'b2', label: '第 2 盒發泡錠', icon: '🎁', amount: 1 },
+    { id: 'b3', label: '第 3 盒發泡錠', icon: '🎁', amount: 1 },
+    { id: 'b4', label: '第 4 盒發泡錠', icon: '🎁', amount: 1 },
+    { id: 'b5', label: '第 5 盒發泡錠', icon: '🎁', amount: 1 }
+  ];
+
+  const DEFAULT_REMINDER = '中獎者須於 1 月 17 日一日訓現場親自領獎，本人未到場視同放棄，恕不接受代領。';
+
+  const SAMPLE_PARTICIPANTS = [
+    { name: '王大明', region: '台北區', coach: '林教練' },
+    { name: '林小美', region: '台北區', coach: '林教練' },
+    { name: '陳志豪', region: '台北區', coach: '張教練' },
+    { name: '張雅婷', region: '台北區', coach: '張教練' },
+    { name: '李冠宇', region: '台北區', coach: '黃教練' },
+    { name: '黃淑芬', region: '台北區', coach: '黃教練' },
+    { name: '吳家豪', region: '桃園區', coach: '吳教練' },
+    { name: '劉佳穎', region: '桃園區', coach: '吳教練' },
+    { name: '蔡承翰', region: '桃園區', coach: '劉教練' },
+    { name: '楊欣怡', region: '桃園區', coach: '劉教練' },
+    { name: '許建宏', region: '樹林區', coach: '許教練' },
+    { name: '鄭婉婷', region: '樹林區', coach: '許教練' },
+    { name: '謝明哲', region: '樹林區', coach: '鄭教練' },
+    { name: '郭子涵', region: '台中海線', coach: '郭教練' },
+    { name: '洪俊傑', region: '台中海線', coach: '郭教練' },
+    { name: '曾詩涵', region: '台中海線', coach: '廖教練' },
+    { name: '邱柏宇', region: '台中海線', coach: '廖教練' },
+    { name: '廖慧玲', region: '台中海線', coach: '廖教練' },
+    { name: '賴奕辰', region: '彰化區', coach: '尤教練' },
+    { name: '徐佩珊', region: '彰化區', coach: '尤教練' },
+    { name: '周庭瑋', region: '彰化區', coach: '尤教練' },
+    { name: '葉佳蓁', region: '彰化區', coach: '優妮教練' },
+    { name: '蘇冠霖', region: '彰化區', coach: '優妮教練' },
+    { name: '莊宜君', region: '彰化區', coach: '佳和教練' },
+    { name: '江政穎', region: '彰化區', coach: '佳和教練' },
+    { name: '呂宛蓉', region: '台南區', coach: '呂教練' },
+    { name: '何宇軒', region: '台南區', coach: '何教練' },
+    { name: '張心怡', region: '高雄區', coach: '高教練' },
+    { name: '陳信宏', region: '高雄區', coach: '高教練' },
+    { name: '高雅文', region: '高雄區', coach: '羅教練' },
+    { name: '羅凱文', region: '高雄區', coach: '羅教練' }
+  ];
+
+  // Safe storage wrapper (works even when localStorage is blocked)
+  let memoryState = null;
+  function loadState() {
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.participants)) {
+          return normalizeState(parsed);
+        }
+      }
+    } catch (e) {
+      console.warn('localStorage unavailable, using in-memory state.');
+    }
+    return createDefaultState();
+  }
+
+  function saveState() {
+    memoryState = state;
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {
+      // ignore storage errors in restricted environments
+    }
+  }
+
+  function createDefaultState() {
+    return {
+      prizes: DEFAULT_PRIZES.map(p => ({ ...p })),
+      participants: SAMPLE_PARTICIPANTS.map((p, idx) => ({
+        id: 'id_' + (idx + 1) + '_' + Date.now(),
+        name: p.name,
+        region: p.region,
+        coach: p.coach || '',
+        eligible: true
+      })),
+      regions: [...DEFAULT_REGIONS],
+      migratedChanghua2: true,
+      migratedTaichungLine: true,
+      winners: {}, // prizeId -> participantId
+      reminder: DEFAULT_REMINDER,
+      currentPrizeIdx: 0,
+      soundOn: true
+    };
+  }
+
+  function normalizeState(s) {
+    const prizes = (Array.isArray(s.prizes) && s.prizes.length > 0)
+      ? s.prizes.map((p, idx) => ({
+          id: p.id || ('p_custom_' + idx + '_' + Math.random().toString(36).slice(2, 6)),
+          label: String(p.label || ('特別獎 ' + (idx + 1))).trim(),
+          icon: p.icon || '🎁',
+          amount: isNaN(Number(p.amount)) ? 0 : Number(p.amount)
+        }))
+      : DEFAULT_PRIZES.map(p => ({ ...p }));
+    const participants = Array.isArray(s.participants) ? s.participants.map((p, idx) => ({
+      id: p.id || ('id_' + idx + '_' + Math.random().toString(36).slice(2, 7)),
+      name: String(p.name || '').trim(),
+      region: String(p.region || '未分類').trim(),
+      coach: String(p.coach || '').trim(),
+      eligible: p.eligible !== false
+    })) : [];
+    const regions = (Array.isArray(s.regions) && s.regions.length > 0)
+      ? Array.from(new Set(s.regions.map(r => String(r || '').trim()).filter(Boolean)))
+      : [...DEFAULT_REGIONS];
+    if (!s.migratedChanghua2 && !regions.includes('彰化二區')) {
+      const chIdx = regions.indexOf('彰化區');
+      if (chIdx !== -1) {
+        regions.splice(chIdx + 1, 0, '彰化二區');
+      } else {
+        regions.push('彰化二區');
+      }
+    }
+    if (!s.migratedTaichungLine) {
+      const tcIdx = regions.indexOf('台中區');
+      if (tcIdx !== -1) {
+        if (regions.includes('台中海線')) {
+          regions.splice(tcIdx, 1);
+        } else {
+          regions[tcIdx] = '台中海線';
+        }
+      }
+      participants.forEach(p => {
+        if (p.region === '台中區') p.region = '台中海線';
+      });
+    }
+    return {
+      prizes,
+      participants,
+      regions,
+      migratedChanghua2: true,
+      migratedTaichungLine: true,
+      winners: s.winners && typeof s.winners === 'object' ? s.winners : {},
+      reminder: typeof s.reminder === 'string' && s.reminder.trim() ? s.reminder.trim() : DEFAULT_REMINDER,
+      currentPrizeIdx: (typeof s.currentPrizeIdx === 'number' && s.currentPrizeIdx >= 0 && s.currentPrizeIdx < prizes.length) ? s.currentPrizeIdx : 0,
+      soundOn: s.soundOn !== false
+    };
+  }
+
+  let state = loadState();
+  let isRolling = false;
+  let rollTimer = null;
+  let audioCtx = null;
+
+  // Helpers
+  function escapeHtml(str) {
+    return String(str || '').replace(/[&<>"']/g, c => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+  }
+
+  function formatMoney(num) {
+    return Number(num || 0) + ' 盒';
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => el.classList.remove('show'), 2600);
+  }
+
+  function getWinnerIdsSet() {
+    return new Set(Object.values(state.winners).filter(Boolean));
+  }
+
+  function getEligibleTotal() {
+    return state.participants.filter(p => p.eligible !== false);
+  }
+
+  function getRemainingPool() {
+    const won = getWinnerIdsSet();
+    return state.participants.filter(p => p.eligible !== false && !won.has(p.id));
+  }
+
+  function findParticipant(id) {
+    return state.participants.find(p => p.id === id) || null;
+  }
+
+  function getWonPrizeLabel(participantId) {
+    for (const prize of state.prizes) {
+      if (state.winners[prize.id] === participantId) return prize.label;
+    }
+    return null;
+  }
+
+  // Audio (Web Audio API, high-energy stage sound engine with limiter/booster, no external files)
+  let masterGain = null;
+  let noiseBuffer = null;
+
+  function ensureAudio() {
+    if (!state.soundOn) return null;
+    try {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        audioCtx = new AC();
+
+        // Compressor + Master Gain so event speakers stay LOUD, punchy, and distortion-free
+        const compressor = audioCtx.createDynamicsCompressor();
+        compressor.threshold.setValueAtTime(-10, audioCtx.currentTime);
+        compressor.knee.setValueAtTime(15, audioCtx.currentTime);
+        compressor.ratio.setValueAtTime(5, audioCtx.currentTime);
+        compressor.attack.setValueAtTime(0.003, audioCtx.currentTime);
+        compressor.release.setValueAtTime(0.16, audioCtx.currentTime);
+
+        const makeupGain = audioCtx.createGain();
+        makeupGain.gain.setValueAtTime(1.15, audioCtx.currentTime);
+
+        masterGain = audioCtx.createGain();
+        masterGain.gain.setValueAtTime(0.95, audioCtx.currentTime);
+        masterGain.connect(compressor);
+        compressor.connect(makeupGain);
+        makeupGain.connect(audioCtx.destination);
+
+        // Pre-build short white noise buffer for snare/cymbal/applause shimmer
+        const bufSize = Math.floor(audioCtx.sampleRate * 1.2);
+        noiseBuffer = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
+        const data = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < bufSize; i++) {
+          data[i] = Math.random() * 2 - 1;
+        }
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function playNoiseBurst(duration, filterFreq, gainVal, delay = 0, q = 1.2) {
+    const ctx = ensureAudio();
+    if (!ctx || !noiseBuffer) return;
+    const t = ctx.currentTime + delay;
+    const src = ctx.createBufferSource();
+    src.buffer = noiseBuffer;
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.setValueAtTime(filterFreq, t);
+    filter.Q.setValueAtTime(q, t);
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.001, t);
+    gain.gain.linearRampToValueAtTime(gainVal, t + 0.008);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + duration);
+    src.connect(filter);
+    filter.connect(gain);
+    gain.connect(masterGain);
+    src.start(t);
+    src.stop(t + duration + 0.02);
+  }
+
+  function playBassHit(freqStart, freqEnd, duration, gainVal, delay = 0) {
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    const t = ctx.currentTime + delay;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freqStart, t);
+    osc.frequency.exponentialRampToValueAtTime(freqEnd, t + duration);
+    gain.gain.setValueAtTime(0.001, t);
+    gain.gain.linearRampToValueAtTime(gainVal, t + 0.01);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + duration);
+    osc.connect(gain);
+    gain.connect(masterGain);
+    osc.start(t);
+    osc.stop(t + duration + 0.02);
+  }
+
+  // 全新「綜藝幸運轉盤 × 燦爛頒獎典禮」音效引擎 (明亮有彈性、節奏層層推進、揭曉瞬間超嗨高潮)
+  let tensionNodes = null;
+  let grooveTimer = null;
+
+  function stopTensionBed() {
+    if (grooveTimer) {
+      clearTimeout(grooveTimer);
+      grooveTimer = null;
+    }
+    if (!tensionNodes) return;
+    try {
+      const now = audioCtx ? audioCtx.currentTime : 0;
+      if (tensionNodes.gain) {
+        tensionNodes.gain.gain.cancelScheduledValues(now);
+        tensionNodes.gain.gain.setTargetAtTime(0.0001, now, 0.05);
+      }
+      tensionNodes.oscs.forEach(o => {
+        try { o.stop(now + 0.12); } catch (e) {}
+      });
+    } catch (e) {}
+    tensionNodes = null;
+  }
+
+  // 清脆有彈性的木琴／撥弦音色 (像真實綜藝節目幸運轉盤的質感，完全不刺耳)
+  function playMarimba(freq, startOffset, duration = 0.18, vol = 0.16) {
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    const t = ctx.currentTime + startOffset;
+
+    const osc = ctx.createOscillator();
+    const overtone = ctx.createOscillator();
+    osc.type = 'sine';
+    overtone.type = 'triangle';
+    osc.frequency.setValueAtTime(freq, t);
+    overtone.frequency.setValueAtTime(freq * 4, t); // 清脆的木琴敲擊泛音
+
+    const ovGain = ctx.createGain();
+    ovGain.gain.setValueAtTime(0.14, t);
+    ovGain.gain.exponentialRampToValueAtTime(0.001, t + 0.035);
+
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.001, t);
+    gain.gain.linearRampToValueAtTime(vol, t + 0.006);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + duration);
+
+    osc.connect(gain);
+    overtone.connect(ovGain);
+    ovGain.connect(gain);
+    gain.connect(masterGain);
+
+    osc.start(t);
+    overtone.start(t);
+    osc.stop(t + duration + 0.04);
+    overtone.stop(t + duration + 0.04);
+  }
+
+  // 飽滿定音鼓 (製造典禮緊張推進與揭曉雙重擊震撼感)
+  function playTimpani(freq, startOffset, duration = 0.35, vol = 0.28) {
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    const t = ctx.currentTime + startOffset;
+
+    const osc = ctx.createOscillator();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq * 1.18, t);
+    osc.frequency.exponentialRampToValueAtTime(freq, t + 0.06);
+
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.001, t);
+    gain.gain.linearRampToValueAtTime(vol, t + 0.009);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + duration);
+
+    osc.connect(gain);
+    gain.connect(masterGain);
+    osc.start(t);
+    osc.stop(t + duration + 0.05);
+  }
+
+  // 溫潤輝煌的銅管和弦單音 (低通濾波修飾，保留頒獎典禮的氣勢但絕不刺耳)
+  function playBrightHorn(freq, startOffset, duration = 0.5, vol = 0.14) {
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    const t = ctx.currentTime + startOffset;
+
+    const osc1 = ctx.createOscillator();
+    const osc2 = ctx.createOscillator();
+    osc1.type = 'triangle';
+    osc2.type = 'sawtooth';
+    osc1.frequency.setValueAtTime(freq, t);
+    osc2.frequency.setValueAtTime(freq * 1.003, t); // 微幅合奏厚度
+
+    const lp = ctx.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.setValueAtTime(600, t);
+    lp.frequency.exponentialRampToValueAtTime(2100, t + 0.05);
+    lp.frequency.exponentialRampToValueAtTime(1100, t + duration);
+
+    const g2 = ctx.createGain();
+    g2.gain.setValueAtTime(0.22, t); // 適度混合泛音，有氣勢又滑順
+
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.001, t);
+    gain.gain.linearRampToValueAtTime(vol, t + 0.018);
+    gain.gain.setValueAtTime(vol * 0.85, t + Math.max(0.05, duration * 0.5));
+    gain.gain.exponentialRampToValueAtTime(0.001, t + duration);
+
+    osc1.connect(lp);
+    osc2.connect(g2);
+    g2.connect(lp);
+    lp.connect(gain);
+    gain.connect(masterGain);
+
+    osc1.start(t);
+    osc2.start(t);
+    osc1.stop(t + duration + 0.05);
+    osc2.stop(t + duration + 0.05);
+  }
+
+  // 晶亮金鈴 (收尾時製造歡慶閃耀感)
+  function playGoldBell(freq, startOffset, duration = 0.65, vol = 0.11) {
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    const t = ctx.currentTime + startOffset;
+    const osc = ctx.createOscillator();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, t);
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.001, t);
+    gain.gain.linearRampToValueAtTime(vol, t + 0.005);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + duration);
+    osc.connect(gain);
+    gain.connect(masterGain);
+    osc.start(t);
+    osc.stop(t + duration + 0.04);
+  }
+
+  // 抽獎過程：由慢到快的「彈跳幸運旋律＋定音鼓推進」
+  function startTensionBed(durationSec = 8.9) {
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    stopTensionBed();
+
+    const startMs = Date.now();
+    const maxMs = durationSec * 1000;
+    // 明亮歡快且逐段升調的轉盤琶音
+    const motif = [261.63, 329.63, 392.00, 329.63, 293.66, 349.23, 440.00, 392.00];
+    let step = 0;
+
+    function runLoop() {
+      const elapsed = Date.now() - startMs;
+      if (elapsed >= maxMs - 160 || !state.soundOn) return;
+
+      const p = Math.min(1, elapsed / maxMs);
+      // 隨著進度慢慢轉調升半音，讓興奮感自然堆疊
+      const transpose = p < 0.45 ? 1.0 : p < 0.72 ? 1.12246 : 1.25992;
+      const baseNote = motif[step % motif.length] * transpose;
+
+      // 輕快木琴跳音
+      playMarimba(baseNote * 2, 0, 0.14, 0.22 + p * 0.12);
+
+      // 每兩拍打一下定音鼓底，越到後面鼓點越密集有勁
+      if (step % 2 === 0 || p > 0.76) {
+        const drumFreq = 98 * transpose; // G2 一路推升
+        playTimpani(drumFreq, 0, 0.20, 0.28 + p * 0.18);
+      }
+
+      step++;
+      // 節奏從輕鬆 420ms 漸進加速到衝刺 95ms
+      const nextDelay = Math.max(95, 420 * Math.pow(1 - p, 1.28));
+      grooveTimer = setTimeout(runLoop, nextDelay);
+    }
+
+    runLoop();
+    tensionNodes = { oscs: [], gain: null };
+  }
+
+  // 畫面人名跳動時的清爽輕響 (避免跟主旋律互相打架)
+  function playTick(stepIdx = 0, totalSteps = 86) {
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    const p = Math.min(1, stepIdx / Math.max(1, totalSteps));
+
+    if (p < 0.85) {
+      if (stepIdx % 2 !== 0) return;
+      const tickFreq = 784 + p * 440; // G5 -> B5 清脆撥片聲
+      playGoldBell(tickFreq, 0, 0.055, 0.10 + p * 0.06);
+    } else {
+      // 倒數最後幾格：清楚的「登—登—」定格蓄力音
+      const rise = (p - 0.85) / 0.15;
+      playMarimba(523.25 + rise * 261.63, 0, 0.20, 0.28);
+    }
+  }
+
+  // 試聽音效：濃縮完整體驗「由慢漸快 ➔ 衝刺 ➔ 屏息 ➔ 頒獎高潮」
+  function playWheelPreview() {
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    startTensionBed(3.0);
+    let i = 0;
+    const total = 22;
+    const step = () => {
+      playTick(i, total);
+      i++;
+      if (i < total) {
+        const delay = i < 10 ? 175 : i < 16 ? 120 : 85;
+        setTimeout(step, delay);
+      } else {
+        stopTensionBed();
+        setTimeout(playFanfare, 200);
+      }
+    };
+    step();
+  }
+
+  // 揭曉得獎高潮：「砰砰！噹啷—叮咚叮咚—！」頒獎典禮等級的歡慶爆發
+  function playFanfare() {
+    const ctx = ensureAudio();
+    if (!ctx) return;
+
+    // 1. 俐落的雙重定音鼓開場 (抓緊全場注意力)
+    playTimpani(130.81, 0.00, 0.24, 0.50); // C3
+    playTimpani(196.00, 0.12, 0.48, 0.56); // G3
+
+    // 2. 輝煌朗朗的頒獎銅管三連音號角 (Ta-Ta-TAAA!)
+    playBrightHorn(523.25, 0.22, 0.13, 0.28); // C5
+    playBrightHorn(659.25, 0.33, 0.13, 0.30); // E5
+    playBrightHorn(783.99, 0.44, 0.15, 0.32); // G5
+
+    // 3. 高潮綻放：全場歡呼般的 C 大調英雄和弦 (延展飽滿、不刺耳)
+    const climaxTime = 0.56;
+    const chord = [261.63, 392.00, 523.25, 659.25, 783.99, 1046.50];
+    chord.forEach((f, idx) => {
+      playBrightHorn(f, climaxTime, 1.65, idx === 5 ? 0.28 : 0.20);
+    });
+    playTimpani(130.81, climaxTime, 0.95, 0.62);
+
+    // 4. 歡樂金鈴瀑布 (像彩帶噴發一樣閃閃發亮)
+    const bells = [1046.50, 1318.51, 1567.98, 2093.00, 1567.98, 2093.00];
+    bells.forEach((f, idx) => {
+      playGoldBell(f, climaxTime + 0.06 + idx * 0.075, 0.80, 0.22);
+    });
+  }
+
+  function testSound() {
+    if (!state.soundOn) {
+      state.soundOn = true;
+      saveState();
+      updateSoundBtn();
+    }
+    playWheelPreview();
+    showToast('已播放全新「綜藝幸運轉盤 × 頒獎典禮」高潮音效！');
+  }
+
+  function toggleSound() {
+    state.soundOn = !state.soundOn;
+    saveState();
+    updateSoundBtn();
+  }
+
+  function updateSoundBtn() {
+    const btn = document.getElementById('btn-sound');
+    btn.textContent = state.soundOn ? '🔊 音效開' : '🔇 音效關';
+  }
+
+  // Confetti animation (pure canvas, zero external library)
+  const confettiCanvas = document.getElementById('confetti-canvas');
+  const confettiCtx = confettiCanvas.getContext('2d');
+  let confettiPieces = [];
+  let confettiAnimId = null;
+
+  function launchConfetti() {
+    confettiCanvas.width = window.innerWidth;
+    confettiCanvas.height = window.innerHeight;
+    const colors = ['#fde047', '#f59e0b', '#34d399', '#ffffff', '#fb7185', '#60a5fa'];
+    for (let i = 0; i < 140; i++) {
+      confettiPieces.push({
+        x: Math.random() * confettiCanvas.width,
+        y: -20 - Math.random() * 140,
+        w: 7 + Math.random() * 7,
+        h: 5 + Math.random() * 8,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vx: (Math.random() - 0.5) * 5,
+        vy: 3 + Math.random() * 5.5,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.25,
+        life: 140 + Math.random() * 60
+      });
+    }
+    if (!confettiAnimId) animateConfetti();
+  }
+
+  function animateConfetti() {
+    confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+    confettiPieces = confettiPieces.filter(p => p.life > 0 && p.y < confettiCanvas.height + 40);
+    confettiPieces.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rot += p.vrot;
+      p.life -= 1;
+      confettiCtx.save();
+      confettiCtx.translate(p.x, p.y);
+      confettiCtx.rotate(p.rot);
+      confettiCtx.fillStyle = p.color;
+      confettiCtx.globalAlpha = Math.min(1, p.life / 40);
+      confettiCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      confettiCtx.restore();
+    });
+    if (confettiPieces.length > 0) {
+      confettiAnimId = requestAnimationFrame(animateConfetti);
+    } else {
+      confettiAnimId = null;
+      confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+    }
+  }
+
+  // Navigation
+  function switchTab(name) {
+    if (isRolling) {
+      showToast('抽獎滾動中，請稍候片刻！');
+      return;
+    }
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    const panel = document.getElementById('tab-' + name);
+    const navBtn = document.getElementById('nav-' + name);
+    if (panel) panel.classList.add('active');
+    if (navBtn) navBtn.classList.add('active');
+    if (name === 'list') renderParticipantTable();
+    if (name === 'settings') { renderSettings(); renderRegionManager(); }
+    if (name === 'stage') renderAll();
+  }
+
+  // Draw Logic
+  function startDraw() {
+    if (isRolling) return;
+    const prize = state.prizes[state.currentPrizeIdx];
+    const pool = getRemainingPool();
+    if (pool.length === 0) {
+      showToast('目前沒有可抽的參加者，請先至「參加者名單管理」加入名單！');
+      return;
+    }
+    if (state.winners[prize.id]) {
+      showToast('此獎項已抽出，如需更換請按「重抽此獎項」');
+      return;
+    }
+
+    isRolling = true;
+    const reelFrame = document.getElementById('reel-frame');
+    const reelHint = document.getElementById('reel-hint');
+    const reelName = document.getElementById('reel-name');
+    const reelMeta = document.getElementById('reel-meta');
+    const btnDraw = document.getElementById('btn-draw');
+    const btnRedraw = document.getElementById('btn-redraw');
+    const btnNext = document.getElementById('btn-next');
+    const btnResetAll = document.getElementById('btn-reset-all');
+
+    reelFrame.classList.remove('winner-glow');
+    btnDraw.disabled = true;
+    btnRedraw.style.display = 'none';
+    btnNext.style.display = 'none';
+    if (btnResetAll) btnResetAll.style.display = 'none';
+    reelHint.textContent = '隨機滾動抽獎中...';
+
+    let ticks = 0;
+    const totalTicks = 86; // ~9.0 seconds total (+5.3s longer suspense)
+    const speed = () => {
+      if (ticks < 40) return 48;
+      if (ticks < 58) return 70;
+      if (ticks < 70) return 115;
+      if (ticks < 78) return 185;
+      if (ticks < 82) return 290;
+      if (ticks < 85) return 420;
+      return 580;
+    };
+
+    startTensionBed(8.9);
+
+    function step() {
+      const randP = pool[Math.floor(Math.random() * pool.length)];
+      reelName.textContent = randP.name;
+      reelMeta.innerHTML =
+        `<span class="meta-pill">📍 ${escapeHtml(randP.region)}</span>` +
+        (randP.coach ? `<span class="meta-pill coach">🧑‍🏫 指導教練：${escapeHtml(randP.coach)}</span>` : '');
+      playTick(ticks, totalTicks);
+      ticks++;
+
+      if (ticks < totalTicks) {
+        rollTimer = setTimeout(step, speed());
+      } else {
+        stopTensionBed();
+        // Final selection with brief dramatic beat
+        const winner = pool[Math.floor(Math.random() * pool.length)];
+        state.winners[prize.id] = winner.id;
+        saveState();
+        isRolling = false;
+        btnDraw.disabled = false;
+        playFanfare();
+        launchConfetti();
+        renderAll();
+        showToast(`恭喜 ${winner.name} 獲得${prize.label}！`);
+      }
+    }
+    step();
+  }
+
+  function redrawCurrentPrize() {
+    if (isRolling) return;
+    const prize = state.prizes[state.currentPrizeIdx];
+    if (!state.winners[prize.id]) return;
+    if (!confirm(`確定要重新抽出「${prize.label}」嗎？原本得主將會釋出並重新回到抽獎池。`)) return;
+    delete state.winners[prize.id];
+    saveState();
+    renderAll();
+    startDraw();
+  }
+
+  function goNextPrize() {
+    if (isRolling) return;
+    // Jump to next undrawn prize if available
+    const nextIdx = state.prizes.findIndex((p, idx) => idx > state.currentPrizeIdx && !state.winners[p.id]);
+    if (nextIdx !== -1) {
+      state.currentPrizeIdx = nextIdx;
+    } else {
+      const anyIdx = state.prizes.findIndex(p => !state.winners[p.id]);
+      if (anyIdx !== -1) state.currentPrizeIdx = anyIdx;
+      else if (state.currentPrizeIdx < state.prizes.length - 1) state.currentPrizeIdx += 1;
+    }
+    saveState();
+    renderAll();
+  }
+
+  function selectPrize(idx) {
+    if (isRolling) return;
+    state.currentPrizeIdx = idx;
+    saveState();
+    renderAll();
+  }
+
+  function resetDrawProgress() {
+    if (isRolling) return;
+    if (!confirm('確定要重設抽獎進度嗎？（參加者名單會完整保留，只清除目前所有獎項的中獎紀錄）')) return;
+    state.winners = {};
+    state.currentPrizeIdx = 0;
+    saveState();
+    renderAll();
+    showToast('抽獎進度已重設，可以重新開始抽獎！');
+  }
+
+  // Render Functions
+  function renderAll() {
+    updateSoundBtn();
+    renderKPIs();
+    renderStage();
+    renderWinnerBoard();
+    renderRegionSelect();
+    renderRegionStats();
+    renderParticipantTable();
+    renderRegionManager();
+
+  }
+
+  function renderKPIs() {
+    const total = getEligibleTotal().length;
+    const remain = getRemainingPool().length;
+    const drawn = state.prizes.filter(p => Boolean(state.winners[p.id])).length;
+    const poolAmt = state.prizes.reduce((sum, p) => sum + Number(p.amount || 0), 0);
+
+    document.getElementById('kpi-remain').textContent = remain;
+    document.getElementById('kpi-total').textContent = total;
+    document.getElementById('kpi-drawn').textContent = drawn;
+    const prizeTotalEl = document.getElementById('kpi-prize-total');
+    if (prizeTotalEl) prizeTotalEl.textContent = state.prizes.length;
+    document.getElementById('kpi-pool').textContent = formatMoney(poolAmt) + '發泡錠';
+    document.getElementById('kpi-excluded').textContent = drawn;
+  }
+
+  function renderStage() {
+    const prize = state.prizes[state.currentPrizeIdx];
+    const winnerId = state.winners[prize.id];
+    const winner = winnerId ? findParticipant(winnerId) : null;
+
+    document.getElementById('stage-prize-name').textContent = `${prize.icon} ${prize.label}`;
+    document.getElementById('stage-prize-amount').textContent = `獎品：Liftoff 發泡錠 ${formatMoney(prize.amount)}`;
+
+    const badge = document.getElementById('stage-badge');
+    const reelFrame = document.getElementById('reel-frame');
+    const reelHint = document.getElementById('reel-hint');
+    const reelName = document.getElementById('reel-name');
+    const reelMeta = document.getElementById('reel-meta');
+    const btnDraw = document.getElementById('btn-draw');
+    const btnRedraw = document.getElementById('btn-redraw');
+    const btnNext = document.getElementById('btn-next');
+    const btnResetAll = document.getElementById('btn-reset-all');
+    const drawnCount = state.prizes.filter(p => Boolean(state.winners[p.id])).length;
+
+    if (winner) {
+      badge.textContent = '🎉 恭喜中獎（已排除其他獎項資格）';
+      reelFrame.classList.add('winner-glow');
+      reelHint.textContent = `${prize.label} 得主揭曉`;
+      reelName.textContent = winner.name;
+      reelMeta.innerHTML =
+        `<span class="meta-pill">📍 ${escapeHtml(winner.region)}</span>` +
+        (winner.coach ? `<span class="meta-pill coach">🧑‍🏫 指導教練：${escapeHtml(winner.coach)}</span>` : '');
+      btnDraw.style.display = 'none';
+      btnRedraw.style.display = 'inline-flex';
+      const hasUndrawn = state.prizes.some(p => !state.winners[p.id]);
+      btnNext.style.display = hasUndrawn ? 'inline-flex' : 'none';
+      if (btnResetAll) btnResetAll.style.display = 'inline-flex';
+    } else {
+      badge.textContent = '✨ 目前準備抽出';
+      reelFrame.classList.remove('winner-glow');
+      reelHint.textContent = getRemainingPool().length > 0
+        ? '點擊下方按鈕開始滾動抽獎'
+        : '請先至「參加者名單管理」新增或匯入名單';
+      reelName.textContent = '準備就緒';
+      reelMeta.innerHTML = '';
+      btnDraw.style.display = 'inline-flex';
+      btnRedraw.style.display = 'none';
+      btnNext.style.display = 'none';
+      if (btnResetAll) btnResetAll.style.display = drawnCount > 0 ? 'inline-flex' : 'none';
+    }
+
+    // Steps strip
+    const stepsEl = document.getElementById('prize-steps');
+    stepsEl.innerHTML = state.prizes.map((p, idx) => {
+      const done = Boolean(state.winners[p.id]);
+      const cls = ['step-chip'];
+      if (idx === state.currentPrizeIdx) cls.push('current');
+      if (done) cls.push('done');
+      return `<div class="${cls.join(' ')}" onclick="selectPrize(${idx})">${escapeHtml(p.label)}<br>${done ? '✅ 已抽出' : formatMoney(p.amount)}</div>`;
+    }).join('');
+  }
+
+  function renderWinnerBoard() {
+    const listEl = document.getElementById('winner-list');
+    // Display top prize first or draw order? Show draw order from 第五 to 第一 or reverse (第一 on top)
+    const displayOrder = [...state.prizes];
+    listEl.innerHTML = displayOrder.map(p => {
+      const wid = state.winners[p.id];
+      const w = wid ? findParticipant(wid) : null;
+      return `
+        <div class="winner-item ${w ? 'filled' : ''}">
+          <div class="w-left">
+            <div class="w-prize">${p.icon} ${escapeHtml(p.label)}</div>
+            <div class="w-amount">Liftoff 發泡錠 ${formatMoney(p.amount)}</div>
+          </div>
+          <div class="w-right">
+            ${w
+              ? `<div class="w-name">${escapeHtml(w.name)}</div>
+                 <div class="w-sub">${escapeHtml(w.region)}${w.coach ? '・教練：' + escapeHtml(w.coach) : ''}</div>`
+              : `<div class="w-empty">尚未抽出</div>`}
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function renderRegionSelect() {
+    const sel = document.getElementById('add-region');
+    if (!sel) return;
+    const prev = sel.value;
+    const list = (Array.isArray(state.regions) && state.regions.length > 0) ? state.regions : DEFAULT_REGIONS;
+    sel.innerHTML = list.map(r => `<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join('');
+    if (list.includes(prev)) sel.value = prev;
+  }
+
+  function renderRegionManager() {
+    const wrap = document.getElementById('region-chips-wrap');
+    if (!wrap) return;
+    const list = Array.isArray(state.regions) ? state.regions : [];
+    if (list.length === 0) {
+      wrap.innerHTML = '<span style="color:#94a3b8;font-size:0.9rem;">目前沒有任何區域，請上方新增。</span>';
+      return;
+    }
+    wrap.innerHTML = list.map(r => {
+      const cnt = state.participants.filter(p => p.region === r).length;
+      const safeArg = escapeHtml(r).replace(/'/g, "\\'");
+      return `
+        <span class="region-chip-item">
+          📍 ${escapeHtml(r)} <small style="color:#a7f3d0;font-weight:600;">(${cnt}人)</small>
+          <button type="button" class="region-chip-del" title="刪除 ${escapeHtml(r)}" onclick="removeRegion('${safeArg}')">×</button>
+        </span>
+      `;
+    }).join('');
+  }
+
+  function addRegion() {
+    const input = document.getElementById('new-region-input');
+    if (!input) return;
+    const name = input.value.trim();
+    if (!name) {
+      showToast('請輸入要新增的區域名稱！');
+      input.focus();
+      return;
+    }
+    if (!Array.isArray(state.regions)) state.regions = [...DEFAULT_REGIONS];
+    if (state.regions.includes(name)) {
+      showToast(`「${name}」已經在區域清單中囉！`);
+      return;
+    }
+    state.regions.push(name);
+    input.value = '';
+    saveState();
+    renderAll();
+    showToast(`已新增區域：${name}`);
+  }
+
+  function removeRegion(name) {
+    if (!Array.isArray(state.regions)) return;
+    if (state.regions.length <= 1) {
+      showToast('至少需要保留一個區域喔！');
+      return;
+    }
+    const usedCount = state.participants.filter(p => p.region === name).length;
+    const msg = usedCount > 0
+      ? `「${name}」目前有 ${usedCount} 位參加者。確定要從下拉選單與統計區移除這個區域嗎？（參加者資料不會被刪除）`
+      : `確定要刪除「${name}」嗎？`;
+    if (!confirm(msg)) return;
+    state.regions = state.regions.filter(r => r !== name);
+    saveState();
+    renderAll();
+    showToast(`已移除區域：${name}`);
+  }
+
+  function restoreDefaultRegions() {
+    if (!confirm('要恢復預設的 8 個區域（含彰化區、彰化二區）嗎？')) return;
+    state.regions = [...DEFAULT_REGIONS];
+    saveState();
+    renderAll();
+    showToast('已恢復預設 8 大區域！');
+  }
+
+  function renderRegionStats() {
+    const wonSet = getWinnerIdsSet();
+    const statsEl = document.getElementById('region-stats');
+    const badgeEl = document.getElementById('region-count-badge');
+    const list = (Array.isArray(state.regions) && state.regions.length > 0) ? state.regions : [];
+    if (badgeEl) badgeEl.textContent = `涵蓋 ${list.length} 大區域`;
+    statsEl.innerHTML = list.map(reg => {
+      const total = state.participants.filter(p => p.region === reg && p.eligible !== false).length;
+      const remain = state.participants.filter(p => p.region === reg && p.eligible !== false && !wonSet.has(p.id)).length;
+      const wonCount = state.participants.filter(p => p.region === reg && wonSet.has(p.id)).length;
+      return `
+        <div class="reg-card">
+          <div class="reg-name">${reg}</div>
+          <div class="reg-count">${remain} <small style="font-size:0.75rem;color:#94a3b8;">/ ${total}</small></div>
+          <div class="reg-sub">${wonCount > 0 ? `已中獎 ${wonCount} 位` : '尚無中獎'}</div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  // Participant Management
+  function addSingleParticipant() {
+    const nameEl = document.getElementById('add-name');
+    const regEl = document.getElementById('add-region');
+    const coachEl = document.getElementById('add-coach');
+    const name = nameEl.value.trim();
+    const region = regEl.value.trim();
+    const coach = coachEl.value.trim();
+    if (!name) {
+      showToast('請輸入參加者姓名！');
+      nameEl.focus();
+      return;
+    }
+    state.participants.push({
+      id: 'id_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+      name,
+      region,
+      coach,
+      eligible: true
+    });
+    nameEl.value = '';
+    coachEl.value = '';
+    saveState();
+    renderAll();
+    showToast(`已新增：${name}（${region}）`);
+  }
+
+  function importBulk(mode) {
+    const raw = document.getElementById('bulk-input').value.trim();
+    if (!raw) {
+      showToast('請先在文字框貼上名單！');
+      return;
+    }
+    const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+    const parsed = [];
+    for (const line of lines) {
+      const parts = line.split(/\t|,|，/).map(s => s.trim());
+      if (!parts[0]) continue;
+      // Skip obvious header line
+      if (parts[0] === '姓名' || parts[0] === '參加者姓名') continue;
+      parsed.push({
+        id: 'id_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8) + '_' + parsed.length,
+        name: parts[0],
+        region: parts[1] || '未分類',
+        coach: parts[2] || '',
+        eligible: true
+      });
+    }
+    if (parsed.length === 0) {
+      showToast('沒有解析到有效的名單資料，請檢查格式！');
+      return;
+    }
+    if (!Array.isArray(state.regions)) state.regions = [...DEFAULT_REGIONS];
+    parsed.forEach(p => {
+      if (p.region && p.region !== '未分類' && !state.regions.includes(p.region)) {
+        state.regions.push(p.region);
+      }
+    });
+    if (mode === 'replace') {
+      state.participants = parsed;
+      state.winners = {};
+      state.currentPrizeIdx = 0;
+      showToast(`已覆蓋匯入 ${parsed.length} 位參加者！`);
+    } else {
+      state.participants = state.participants.concat(parsed);
+      showToast(`已追加匯入 ${parsed.length} 位參加者！`);
+    }
+    document.getElementById('bulk-input').value = '';
+    saveState();
+    renderAll();
+  }
+
+  function loadSampleData() {
+    if (!confirm('要載入 31 筆跨區域範例名單（會覆蓋目前名單與進度）嗎？')) return;
+    state.participants = SAMPLE_PARTICIPANTS.map((p, idx) => ({
+      id: 'id_' + (idx + 1) + '_' + Date.now(),
+      name: p.name,
+      region: p.region,
+      coach: p.coach,
+      eligible: true
+    }));
+    state.winners = {};
+    state.currentPrizeIdx = 0;
+    saveState();
+    renderAll();
+    showToast('已載入 31 筆範例名單！');
+  }
+
+  function clearAllParticipants() {
+    if (!confirm('確定要清空全部參加者名單嗎？')) return;
+    state.participants = [];
+    state.winners = {};
+    state.currentPrizeIdx = 0;
+    saveState();
+    renderAll();
+    showToast('已清空所有名單。');
+  }
+
+  function toggleEligibility(id) {
+    const p = findParticipant(id);
+    if (!p) return;
+    p.eligible = !(p.eligible !== false);
+    saveState();
+    renderAll();
+  }
+
+  function deleteParticipant(id) {
+    const wonPrize = getWonPrizeLabel(id);
+    if (wonPrize) {
+      showToast(`此人已獲得「${wonPrize}」，請先重抽或重設進度後再刪除。`);
+      return;
+    }
+    state.participants = state.participants.filter(p => p.id !== id);
+    saveState();
+    renderAll();
+  }
+
+  function renderParticipantTable() {
+    const tbody = document.getElementById('participant-tbody');
+    const q = (document.getElementById('search-input').value || '').trim().toLowerCase();
+    document.getElementById('list-count-badge').textContent = state.participants.length;
+
+    const filtered = state.participants.filter(p => {
+      if (!q) return true;
+      return (p.name + ' ' + p.region + ' ' + (p.coach || '')).toLowerCase().includes(q);
+    });
+
+    if (filtered.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#94a3b8;padding:24px;">目前沒有符合條件的參加者資料</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = filtered.map((p, idx) => {
+      const wonPrize = getWonPrizeLabel(p.id);
+      let statusHtml = '';
+      if (wonPrize) {
+        statusHtml = `<span class="status-pill status-won">🏆 ${escapeHtml(wonPrize)}</span>`;
+      } else if (p.eligible === false) {
+        statusHtml = `<span class="status-pill status-off">已排除</span>`;
+      } else {
+        statusHtml = `<span class="status-pill status-ok">可抽獎</span>`;
+      }
+      return `
+        <tr>
+          <td>${idx + 1}</td>
+          <td><strong>${escapeHtml(p.name)}</strong></td>
+          <td>${escapeHtml(p.region)}</td>
+          <td>${p.coach ? escapeHtml(p.coach) : '<span style="color:#64748b;">—</span>'}</td>
+          <td>${statusHtml}</td>
+          <td>
+            <button type="button" class="btn btn-outline btn-sm" onclick="toggleEligibility('${p.id}')">${p.eligible === false ? '恢復' : '排除'}</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="deleteParticipant('${p.id}')">刪除</button>
+          </td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  // Settings
+  function renderSettings() {
+
+    const grid = document.getElementById('settings-grid');
+    grid.innerHTML = state.prizes.map((p, idx) => `
+      <div class="setting-item">
+        <div class="setting-item-head">
+          <label>${p.icon} 獎項 ${idx + 1} 名稱</label>
+          <button type="button" class="prize-del-btn" onclick="removePrize(${idx})">🗑️ 刪除</button>
+        </div>
+        <input type="text" id="set-label-${idx}" value="${escapeHtml(p.label)}" style="margin-bottom:10px;" />
+        <label>數量 (盒)</label>
+        <input type="number" id="set-amt-${idx}" value="${p.amount}" min="0" step="100" />
+      </div>
+    `).join('');
+  }
+
+  function addPrize() {
+    const iconEl = document.getElementById('new-prize-icon');
+    const lblEl = document.getElementById('new-prize-label');
+    const amtEl = document.getElementById('new-prize-amount');
+    const label = lblEl.value.trim();
+    const icon = iconEl ? iconEl.value : '🎁';
+    const amount = Number(amtEl.value);
+    if (!label) {
+      showToast('請輸入要新增的獎項名稱！');
+      lblEl.focus();
+      return;
+    }
+    if (isNaN(amount) || amount < 0) {
+      showToast('請輸入正確的獎金金額！');
+      amtEl.focus();
+      return;
+    }
+    state.prizes.unshift({
+      id: 'p_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+      label,
+      icon,
+      amount
+    });
+    if (state.currentPrizeIdx >= 0) {
+      state.currentPrizeIdx = Math.min(state.prizes.length - 1, state.currentPrizeIdx + 1);
+    }
+    lblEl.value = '';
+    saveState();
+    renderSettings();
+    renderAll();
+    showToast(`已新增獎項：${label}（${formatMoney(amount)}）`);
+  }
+
+  function removePrize(idx) {
+    if (state.prizes.length <= 1) {
+      showToast('至少需要保留一個獎項喔！');
+      return;
+    }
+    const target = state.prizes[idx];
+    if (!target) return;
+    const hasWinner = Boolean(state.winners[target.id]);
+    const msg = hasWinner
+      ? `「${target.label}」已經有抽出得主，確定要刪除這個獎項嗎？（該得主會重新回到抽獎池）`
+      : `確定要刪除「${target.label}」嗎？`;
+    if (!confirm(msg)) return;
+    delete state.winners[target.id];
+    state.prizes.splice(idx, 1);
+    if (state.currentPrizeIdx >= state.prizes.length) {
+      state.currentPrizeIdx = state.prizes.length - 1;
+    }
+    saveState();
+    renderSettings();
+    renderAll();
+    showToast(`已刪除獎項：${target.label}`);
+  }
+
+  function savePrizeSettings() {
+    state.prizes.forEach((p, idx) => {
+      const lbl = document.getElementById('set-label-' + idx).value.trim();
+      const amt = Number(document.getElementById('set-amt-' + idx).value);
+      if (lbl) p.label = lbl;
+      if (!isNaN(amt) && amt >= 0) p.amount = amt;
+    });
+
+    saveState();
+    renderAll();
+    showToast('獎項設定已儲存！');
+  }
+
+  function restoreDefaultPrizes() {
+    if (!confirm('要恢復預設的 5 盒發泡錠獎項嗎？')) return;
+    state.prizes = DEFAULT_PRIZES.map(p => ({ ...p }));
+    const validIds = new Set(state.prizes.map(p => p.id));
+    Object.keys(state.winners).forEach(pid => {
+      if (!validIds.has(pid)) delete state.winners[pid];
+    });
+    if (state.currentPrizeIdx >= state.prizes.length) {
+      state.currentPrizeIdx = 0;
+    }
+    saveState();
+    renderSettings();
+    renderAll();
+    showToast('已恢復預設 5 盒發泡錠！');
+  }
+
+  // Export
+  function exportWinnersCSV() {
+    const header = ['獎項', '數量(盒)', '得獎者姓名', '所屬區域', '指導教練'];
+    const rows = [...state.prizes].map(p => {
+      const w = state.winners[p.id] ? findParticipant(state.winners[p.id]) : null;
+      return [
+        p.label,
+        p.amount,
+        w ? w.name : '尚未抽出',
+        w ? w.region : '',
+        w ? (w.coach || '') : ''
+      ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(',');
+    });
+    const csv = '\uFEFF' + [header.join(','), ...rows].join('\r\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'PONE_發泡錠得獎名單.csv';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast('已匯出 CSV 得獎名單！');
+  }
+
+  function copyWinnersText() {
+    const lines = ['⚡ P-one總部加碼 — 抽發泡錠得獎名單'];
+    [...state.prizes].forEach(p => {
+      const w = state.winners[p.id] ? findParticipant(state.winners[p.id]) : null;
+      if (w) {
+        lines.push(`${p.icon} ${p.label}（${formatMoney(p.amount)}）：${w.name}｜${w.region}${w.coach ? '｜教練：' + w.coach : ''}`);
+      } else {
+        lines.push(`${p.icon} ${p.label}（${formatMoney(p.amount)}）：尚未抽出`);
+      }
+    });
+    const text = lines.join('\n');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => showToast('已複製得獎名單到剪貼簿！')).catch(() => fallbackCopy(text));
+    } else {
+      fallbackCopy(text);
+    }
+  }
+
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast('已複製得獎名單！');
+  }
+
+  // Initial render
+  renderAll();
+</script>
+</body>
+</html>
