@@ -2174,16 +2174,22 @@ function randomIndex(n){
   return Math.floor(Math.random()*n);
 }
 /* Region-balanced winner pick, weighted by headcount: each region's fair
-   share of the prizes is its eligible headcount / total eligible (excluded
-   and already-won people are not in the pool, so they never count). The
-   prize goes to the region furthest behind its fair share — fair share ×
-   prizes drawn including this one, minus prizes that region has already
-   won — with ties broken at random; the person is then picked at random
-   inside that region. Bigger regions earn prizes proportionally sooner,
-   small regions still get their turn, and prizes spread across regions
-   instead of clustering in one. Everything is recomputed from the current
-   winners list on every draw, so redraw / delete-prize / full reset all
-   rebalance automatically. */
+   share of the prizes is its effective headcount / total effective
+   headcount (excluded and already-won people are not in the pool, so they
+   never count). 彰化區 and 台中海線 count each eligible person
+   as 1.5, every other region (including 彰化二區) as 1, so Changhua and Taichung win a little
+   more often. The prize goes to the region furthest behind its fair
+   share — fair share × prizes drawn including this one, minus prizes
+   that region has already won — with ties broken at random; the person
+   is then picked at random inside that region. Bigger regions earn
+   prizes proportionally sooner, small regions still get their turn, and
+   prizes spread across regions instead of clustering in one. Everything
+   is recomputed from the current winners list on every draw, so redraw /
+   delete-prize / full reset all rebalance automatically. */
+var REGION_WEIGHT_BOOST={"彰化區":1.5,"台中海線":1.5};
+function regionWeight(r){
+  return REGION_WEIGHT_BOOST[r]||1;
+}
 function pickBalancedWinner(pool){
   var groups={}, order=[];
   pool.forEach(function(p){
@@ -2200,9 +2206,11 @@ function pickBalancedWinner(pool){
     wonByRegion[r]=(wonByRegion[r]||0)+1;
   });
   var totalAfter=drawn+1; /* prizes handed out once this draw lands */
+  var effectiveTotal=0;
+  order.forEach(function(r){ effectiveTotal+=groups[r].length*regionWeight(r); });
   var best=null, candidates=[];
   order.forEach(function(r){
-    var share=groups[r].length/pool.length;
+    var share=(groups[r].length*regionWeight(r))/effectiveTotal;
     var deficit=share*totalAfter-(wonByRegion[r]||0);
     if(best===null||deficit>best+1e-9){ best=deficit; candidates=[r]; }
     else if(Math.abs(deficit-best)<=1e-9){ candidates.push(r); }
