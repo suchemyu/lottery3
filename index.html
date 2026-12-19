@@ -1255,7 +1255,7 @@
     <section class="card regions-card" aria-label="各區剩餘可抽人數統計">
       <div class="regions-head">
         <h2>📊 各區剩餘可抽人數統計</h2>
-        <span class="badge" id="regionsBadge">涵蓋 8 大區域・依各區參賽人數比例平衡分配獎項</span>
+        <span class="badge" id="regionsBadge">涵蓋 8 大區域</span>
       </div>
       <div class="regions-grid" id="regionsGrid"></div>
     </section>
@@ -2472,7 +2472,7 @@ function renderWall(){
 }
 function renderRegions(){
   var won=winnerPids();
-  document.getElementById("regionsBadge").textContent="涵蓋 "+state.regions.length+" 大區域・依各區參賽人數比例平衡分配獎項";
+  document.getElementById("regionsBadge").textContent="涵蓋 "+state.regions.length+" 大區域";
   document.getElementById("regionsGrid").style.setProperty("--region-count",String(Math.max(1,state.regions.length)));
   document.getElementById("regionsGrid").innerHTML=state.regions.map(function(r){
     var total=state.participants.filter(function(p){return p.region===r;}).length;
