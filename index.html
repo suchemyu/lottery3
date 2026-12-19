@@ -68,8 +68,8 @@
     border:1px solid var(--line-soft);background:rgba(255,255,255,.05);
     font-size:15px;font-weight:700;color:var(--text);min-height:44px;
   }
-  .volume-pill input[type=range]{width:104px;accent-color:var(--gold);cursor:pointer;margin:0}
-  .volume-pill .vol-val{min-width:40px;color:var(--gold2);font-variant-numeric:tabular-nums}
+  .volume-pill input[type=range]{width:104px;height:24px;accent-color:var(--gold);cursor:pointer;margin:0;touch-action:pan-y}
+  .volume-pill .vol-val{min-width:48px;color:var(--gold2);font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
   @media (max-width:600px){.volume-pill input[type=range]{width:78px}.volume-pill{padding:8px 13px;font-size:14px}}
 
   /* ---------- stats ---------- */
@@ -731,7 +731,7 @@
     .pill{padding:7px 9px;font-size:12.5px}
     .volume-pill{padding:6px 9px;font-size:12.5px;gap:6px}
     .volume-pill input[type=range]{width:54px}
-    .volume-pill .vol-val{min-width:34px}
+    .volume-pill .vol-val{min-width:42px}
   }
   @media (min-width:1021px) and (max-width:1180px){
     h1{font-size:23px}
@@ -1190,7 +1190,7 @@
     <nav class="topbar" aria-label="主要功能">
       <button class="pill" id="soundToggle" type="button"><span class="dot"></span><span id="soundLabel">音效開</span></button>
       <button class="pill" id="soundPreview" type="button">🎵 試聽音效</button>
-      <label class="volume-pill" for="volumeSlider" title="調整音效音量（會記住設定，拉滿也不破聲）"><span id="volumeIcon">🔊</span> 音量 <input type="range" id="volumeSlider" min="0" max="100" step="5" value="80" aria-label="音效音量"><span class="vol-val" id="volumeLabel">80%</span></label>
+      <label class="volume-pill" for="volumeSlider" title="調整音效音量（0–10，預設 8，會記住設定，調到 10 也不破聲）"><span id="volumeIcon">🔊</span> 音量 <input type="range" id="volumeSlider" min="0" max="10" step="1" value="8" aria-label="音效音量，0到10，預設8"><span class="vol-val" id="volumeLabel">8 / 10</span></label>
       <button class="pill active" data-view="stage" type="button">🎯 抽獎主舞台</button>
       <button class="pill" data-view="people" type="button">👥 參賽者名單管理</button>
       <button class="pill" data-view="settings" type="button">⚙️ 獎項與區域設定</button>
@@ -1426,8 +1426,12 @@ function normalizeState(s){
   s.eventSubtitle=(typeof s.eventSubtitle==="string"&&s.eventSubtitle.trim())?s.eventSubtitle.slice(0,90):DEFAULT_EVENT_SUBTITLE;
   s.winners=s.winners||{};
   if(typeof s.soundOn!=="boolean") s.soundOn=true;
-  if(typeof s.volume!=="number"||isNaN(s.volume)) s.volume=0.8;
-  s.volume=Math.max(0,Math.min(1,s.volume));
+  /* Volume is shown as a 0–10 level (default 8, max 10) and stored as
+     level/10. Saves from the old percentage slider have no volumeScale
+     marker, so they restart once at the default level 8. */
+  if(s.volumeScale!==10||typeof s.volume!=="number"||isNaN(s.volume)) s.volume=0.8;
+  s.volumeScale=10;
+  s.volume=Math.round(Math.max(0,Math.min(1,s.volume))*10)/10;
   s.participants.forEach(function(p){
     if(typeof p.coach!=="string") p.coach="";
     p.excluded=!!p.excluded;
@@ -1486,7 +1490,8 @@ function defaultState(){
     winners: {},
     currentPrizeId: null,
     soundOn: true,
-    volume: 0.8,
+    volume: 0.8, /* level 8 of 10 */
+    volumeScale: 10,
     isDemo: true
   };
 }
@@ -1586,7 +1591,7 @@ document.getElementById("modalOk").addEventListener("click",function(){
    -> gentle glue compressor -> makeup gain -> soft-clip saturator (tanh,
    only bends the loudest peaks) -> limiter -> ceiling gain -> speakers.
    The tanh stage bounds every sample below 1.0 and the ceiling keeps the
-   final peak under ~0.94, so even with the volume slider at 100% and the
+   final peak under ~0.94, so even with the volume slider at 10 and the
    applause + drums + chord all stacking at once, the output cannot clip.
    A generated-impulse reverb send keeps tones round, not buzzy. */
 var audioCtx=null, masterGain=null, reverbSend=null, noiseBuffer=null;
@@ -1595,8 +1600,9 @@ function audioVolume(){
   if(isNaN(v)) v=0.8;
   return Math.max(0,Math.min(1,v));
 }
-/* Slider curve with a hard cap: 100% still leaves headroom for the
-   limiter, so max volume is loud but never distorted. */
+/* Slider curve with a hard cap: level 10 still leaves headroom for the
+   limiter, so max volume is loud but never distorted. Level 8 (the
+   default) keeps the current loud rolling-tick level. */
 function masterLevel(){
   return state.soundOn?Math.pow(audioVolume(),1.25)*0.86:0;
 }
@@ -1817,11 +1823,11 @@ function startSound(){
 /* One clean tick per name passing the centre window, identical in
    every phase. Density follows the reel speed on its own (denser while
    accelerating, regular at full speed, sparser while decelerating).
-   Volume is ~1.9x the previous gentle level (0.026 slow → 0.088 at
-   full speed) so it stays clearly audible through acceleration,
+   Volume is ~1.6x the previous level again (0.042 slow → 0.141 at
+   full speed) so it stays clearly loud through acceleration,
    full speed and deceleration on venue speakers, with a slightly
    longer body for presence. Same clean triangle tick, no noise bed:
-   even stacked with its transient it peaks around 0.13 before the
+   even stacked with its transient it peaks around 0.20 before the
    master chain, so the compressor/limiter headroom is untouched and
    the lock-in ding + applause celebration still sit well above it. */
 var lastTickSoundAt=0;
@@ -1831,7 +1837,7 @@ function tickSound(vel,remaining,force){
   if(!force&&now-lastTickSoundAt<40) return;
   lastTickSoundAt=now;
   var speed=Math.max(0,Math.min(1,(vel||0)/16));
-  var v=0.026+0.062*speed;
+  var v=0.042+0.099*speed;
   voice({freq:500+speed*230,dur:0.045,vol:v,attack:0.004,
     filterFreq:1800,reverb:0.04,
     partials:[[1,1,"triangle",0],[2.7,0.16,"sine",0]]});
@@ -2747,11 +2753,11 @@ function renderSound(){
   var btn=document.getElementById("soundToggle");
   btn.classList.toggle("off",!state.soundOn);
   document.getElementById("soundLabel").textContent=state.soundOn?"音效開":"音效關";
-  var pct=Math.round(audioVolume()*100);
+  var level=Math.round(audioVolume()*10);
   var slider=document.getElementById("volumeSlider");
-  if(slider&&document.activeElement!==slider) slider.value=pct;
-  document.getElementById("volumeLabel").textContent=pct+"%";
-  document.getElementById("volumeIcon").textContent=!state.soundOn||pct===0?"🔇":(pct<45?"🔉":"🔊");
+  if(slider&&document.activeElement!==slider) slider.value=level;
+  document.getElementById("volumeLabel").textContent=level+" / 10";
+  document.getElementById("volumeIcon").textContent=!state.soundOn||level===0?"🔇":(level<5?"🔉":"🔊");
 }
 function renderAll(){
   renderHeader();
@@ -2795,7 +2801,9 @@ document.getElementById("soundToggle").addEventListener("click",function(){
 document.getElementById("soundPreview").addEventListener("click",previewSound);
 var volumeSliderEl=document.getElementById("volumeSlider");
 volumeSliderEl.addEventListener("input",function(){
-  state.volume=Math.max(0,Math.min(1,Number(this.value)/100));
+  var level=Math.max(0,Math.min(10,Math.round(Number(this.value)||0)));
+  state.volume=level/10;
+  state.volumeScale=10;
   save(); renderSound();
   if(state.soundOn){ ensureAudio(); applyVolume(); }
 });
