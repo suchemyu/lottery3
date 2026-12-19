@@ -1234,7 +1234,7 @@
 
         <button class="draw-btn" id="drawBtn" type="button">▶ 開始滾動</button>
         <div class="action-menu" id="actionMenu" aria-label="抽獎後選單">
-          <button class="btn dark" id="redrawBtn" type="button">🔄 重抽此獎項</button>
+          <button class="btn dark" id="redrawBtn" type="button" title="原得獎者不在現場時重抽：原得獎者將標示已排除，不能繼續抽獎">🔄 重抽此獎項</button>
           <button class="btn green" id="nextPrizeBtn" type="button">⬇ 下一獎項</button>
           <button class="btn red-solid" id="allRedrawBtn" type="button">🔄 全部重新抽獎</button>
         </div>
@@ -1309,7 +1309,7 @@
         <input type="text" id="peopleSearch" placeholder="搜尋姓名、區域或指導教練" autocomplete="off">
       </div>
       <div class="ptable-wrap" id="peopleList"></div>
-      <p class="hint">「排除」者不參與抽獎、也不計入剩餘可抽人數，但會保留在清單中，隨時可按「恢復」；也可以按上方「一鍵全部恢復可抽獎」，一次恢復所有已排除者（已中獎者不受影響）。已中獎者不能排除或刪除，如需更動請先重抽該獎項或全部重新抽獎。</p>
+      <p class="hint">「排除」者不參與抽獎、也不計入剩餘可抽人數，但會保留在清單中，隨時可按亮橘色「恢復」；也可以按上方「一鍵全部恢復可抽獎」，一次恢復所有已排除者（已中獎者不受影響）。按「重抽此獎項」代表原得獎者不在現場，該位夥伴會自動標示為「已排除」、不能繼續抽後續獎項，全部重新抽獎也不會自動恢復。已中獎者不能直接排除或刪除。</p>
     </section>
   </div>
 
@@ -2926,11 +2926,11 @@ function resetAllDraw(){
   if(rolling) return;
   if(Object.keys(state.winners).length===0){ uiBack(); toast("目前還沒有抽出任何獎項"); return; }
   uiClick();
-  confirmModal("全部重新抽獎","確定要清除全部得獎結果、所有人恢復可抽資格，並回到第一個獎項重新抽嗎？參賽者名單與獎項設定會保留。","全部重新抽獎",function(){
+  confirmModal("全部重新抽獎","確定要清除全部得獎結果，並回到第一個獎項重新抽嗎？參賽者名單與獎項設定會保留；已標示「已排除」者（包含重抽時不在現場者）不會自動恢復，仍不能抽獎，如需恢復請到參賽者清單按亮橘色「恢復」或「一鍵全部恢復可抽獎」。","全部重新抽獎",function(){
     state.winners={};
     state.currentPrizeId=state.prizes.length?state.prizes[0].id:null;
     drumMode="idle"; lastWin=null;
-    save(); renderAll(); toast("已全部重新抽獎，名單與設定保留 ✅");
+    save(); renderAll(); toast("已全部重新抽獎，名單與設定保留，已排除者仍維持已排除 ✅");
   });
 }
 document.getElementById("resetBtn").addEventListener("click",resetAllDraw);
@@ -2941,12 +2941,19 @@ document.getElementById("redrawBtn").addEventListener("click",function(){
   if(!prize || !state.winners[prize.id]){ uiBack(); toast("目前這個獎項還沒有抽出"); return; }
   uiClick();
   var w=state.winners[prize.id];
-  confirmModal("重抽此獎項","確定要重抽「"+prize.name+"」嗎？原得獎者「"+w.name+"」（"+w.region+"）的中獎結果會被取消，該位夥伴會恢復可抽資格，其他獎項不受影響。","重抽此獎項",function(){
+  confirmModal("重抽此獎項（原得獎者不在現場）","確定要重抽「"+prize.name+"」嗎？重抽代表原得獎者「"+w.name+"」（"+w.region+"）不在現場：該獎項中獎結果會作廢，原得獎者將標示為「已排除」，不能繼續抽後續獎項。其他獎項不受影響；如需恢復，請到參賽者清單按該位夥伴的亮橘色「恢復」按鈕，或按「一鍵全部恢復可抽獎」。","重抽並排除原得獎者",function(){
+    /* Redraw means the winner is absent: void this prize and mark the
+       original winner excluded so they cannot be drawn for later prizes.
+       eligible(), region stats and the proportional allocation all read
+       p.excluded, so they recalculate on renderAll(). Manual restore via
+       the bright-orange 恢復 button / restore-all still works. */
+    var person=state.participants.filter(function(p){return p.id===w.pid;})[0];
+    if(person) person.excluded=true;
     delete state.winners[prize.id];
     state.currentPrizeId=prize.id;
     drumMode="idle"; lastWin=null;
     save(); renderAll();
-    toast("已取消 "+w.name+" 的「"+prize.name+"」，可以重新滾動抽獎 🔄");
+    toast("已作廢 "+w.name+" 的「"+prize.name+"」，並標示為已排除，不能繼續抽獎；可以重新滾動抽出新得獎者 🔄");
   });
 });
 document.getElementById("nextPrizeBtn").addEventListener("click",function(){
@@ -3155,7 +3162,7 @@ document.getElementById("saveSettingsBtn").addEventListener("click",function(){
   toast("設定已儲存，特別獎總獎金池 "+money(total)+" ✅");
 });
 document.getElementById("restorePrizesBtn").addEventListener("click",function(){
-  var extra=Object.keys(state.winners).length?"目前的得獎紀錄會一併清除，所有人恢復可抽資格。":"";
+  var extra=Object.keys(state.winners).length?"目前的得獎紀錄會一併清除，已排除者仍維持已排除。":"";
   confirmModal("恢復預設 5 獎","確定要恢復預設五個特別獎嗎？（第五 $1,600、第四 $2,300、第三 $3,100、第二 $4,200、第一 $5,600，總獎金池 $16,800）"+extra,"恢復預設 5 獎",function(){
     state.prizes=defaultPrizes();
     state.winners={};
