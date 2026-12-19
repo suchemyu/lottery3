@@ -884,9 +884,259 @@
   @media (prefers-reduced-motion:reduce){
     .draw-btn.extract{animation:none}
   }
+
+  /* ---------- prize amounts: big, bright gold, count-aware ----------
+     The $ figure in the winners wall and in the prize tabs is the loudest
+     text in its row (larger than the prize name), in vivid gold with a soft
+     glow. --amt-scale shrinks it automatically as prizes are added (6–10)
+     so the one-page projection layout never overflows or truncates. */
+  :root{--pamt-fs:26px;--tab-amt-fs:22px;--amt-scale:1}
+  .prize-amount{color:#ffd23f;text-shadow:0 0 18px rgba(255,210,63,.35)}
+  .winner-row>div:first-child{flex:0 1 auto;min-width:0}
+  .winner-row .pname{line-height:1.25}
+  .winner-row .pamt{
+    color:#ffe9a8;font-weight:900;letter-spacing:.05em;line-height:1.15;
+    font-size:calc(var(--pamt-fs)*.58*var(--amt-scale));margin-top:2px;white-space:nowrap;
+  }
+  .winner-row .pamt .amt-num{
+    font-size:calc(var(--pamt-fs)*var(--amt-scale));color:#ffd23f;font-weight:900;
+    letter-spacing:.01em;font-variant-numeric:tabular-nums;
+    text-shadow:0 0 14px rgba(255,210,63,.5),0 1px 0 rgba(0,0,0,.4);
+  }
+  /* already drawn: vivid gold/green row, amount stays bright and readable */
+  .winner-row.filled{
+    border-color:rgba(245,197,66,.7);
+    background:linear-gradient(180deg,rgba(245,197,66,.18),rgba(18,185,129,.12));
+    box-shadow:inset 0 0 22px rgba(245,197,66,.10);
+  }
+  .winner-row.filled .pamt{color:#fff3c4}
+  .winner-row.filled .pamt .amt-num{
+    color:#ffe14d;text-shadow:0 0 16px rgba(255,225,77,.65),0 1px 0 rgba(0,0,0,.45);
+  }
+  .prize-tab .amt{opacity:1;color:#ffe9a8;line-height:1.15;margin-top:2px}
+  .prize-tab .amt .amt-num{
+    display:block;font-size:calc(var(--tab-amt-fs)*var(--amt-scale));
+    color:#ffd23f;font-weight:900;letter-spacing:.01em;
+    font-variant-numeric:tabular-nums;white-space:nowrap;
+    text-shadow:0 0 12px rgba(255,210,63,.45),0 1px 0 rgba(0,0,0,.4);
+  }
+  .prize-tab.current .amt .amt-num,
+  .prize-tab.done .amt .amt-num{color:#ffe14d}
+  .prize-tab.done{opacity:.85}
+  .prize-tab .amt-who{
+    display:block;margin-top:2px;font-size:13px;font-weight:800;
+    color:#4ade80;line-height:1.3;overflow-wrap:break-word;
+  }
+  /* more prizes → proportionally smaller amounts (and names), never overflow */
+  #winnersWall[data-count="6"],#prizeTabs[data-count="6"]{--amt-scale:.92}
+  #winnersWall[data-count="7"],#prizeTabs[data-count="7"]{--amt-scale:.86}
+  #winnersWall[data-count="8"],#prizeTabs[data-count="8"]{--amt-scale:.80}
+  #winnersWall[data-count="9"],#prizeTabs[data-count="9"]{--amt-scale:.74}
+  #winnersWall[data-count="10"],#prizeTabs[data-count="10"]{--amt-scale:.68}
+  #winnersWall[data-count="6"] .pname,#winnersWall[data-count="7"] .pname{font-size:16.5px}
+  #winnersWall[data-count="8"] .pname{font-size:15.5px}
+  #winnersWall[data-count="9"] .pname{font-size:15px}
+  #winnersWall[data-count="10"] .pname{font-size:14.5px}
+  #winnersWall[data-count="8"] .winner-row,
+  #winnersWall[data-count="9"] .winner-row,
+  #winnersWall[data-count="10"] .winner-row{padding-top:5px;padding-bottom:5px;margin-top:6px}
+  #winnersWall[data-count="8"] .who .wname{font-size:20px}
+  #winnersWall[data-count="9"] .who .wname{font-size:19px}
+  #winnersWall[data-count="10"] .who .wname{font-size:18px}
+  #winnersWall[data-count="8"] .pending,
+  #winnersWall[data-count="9"] .pending,
+  #winnersWall[data-count="10"] .pending{font-size:14px}
+  #prizeTabs[data-count="8"] .prize-tab,
+  #prizeTabs[data-count="9"] .prize-tab,
+  #prizeTabs[data-count="10"] .prize-tab{font-size:13.5px;padding-left:4px;padding-right:4px}
+  #prizeTabs[data-count="8"] .amt-who,
+  #prizeTabs[data-count="9"] .amt-who,
+  #prizeTabs[data-count="10"] .amt-who{font-size:12px}
+  #prizeTabs[data-count="8"] .prize-tab{font-size:12.5px}
+  #prizeTabs[data-count="9"] .prize-tab,
+  #prizeTabs[data-count="10"] .prize-tab{font-size:12px;letter-spacing:0}
+  /* 7–10 prizes: each wall row becomes a single line (name + amount side by
+     side) so ten rows plus the region stats still fit on one screen */
+  #winnersWall[data-count="7"] .winner-row,
+  #winnersWall[data-count="8"] .winner-row,
+  #winnersWall[data-count="9"] .winner-row,
+  #winnersWall[data-count="10"] .winner-row{padding-top:5px;padding-bottom:5px}
+  #winnersWall[data-count="7"] .winner-row>div:first-child,
+  #winnersWall[data-count="8"] .winner-row>div:first-child,
+  #winnersWall[data-count="9"] .winner-row>div:first-child,
+  #winnersWall[data-count="10"] .winner-row>div:first-child{
+    display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+  }
+  #winnersWall[data-count="7"] .pamt,
+  #winnersWall[data-count="8"] .pamt,
+  #winnersWall[data-count="9"] .pamt,
+  #winnersWall[data-count="10"] .pamt{margin-top:0}
+
+  @media (min-width:1021px){
+    :root{--pamt-fs:27px;--tab-amt-fs:23px}
+    .prize-tab{padding-top:6px;padding-bottom:6px}
+    .winner-row{padding-top:6px;padding-bottom:6px}
+    /* 6–10 tabs stay on one row, each column shrinks evenly */
+    #prizeTabs[data-count="6"]{grid-template-columns:repeat(6,minmax(0,1fr))}
+    #prizeTabs[data-count="7"]{grid-template-columns:repeat(7,minmax(0,1fr))}
+    #prizeTabs[data-count="8"]{grid-template-columns:repeat(8,minmax(0,1fr))}
+    #prizeTabs[data-count="9"]{grid-template-columns:repeat(9,minmax(0,1fr))}
+    #prizeTabs[data-count="10"]{grid-template-columns:repeat(10,minmax(0,1fr))}
+    /* 8–10 prizes: wall buttons share one compact row, freeing height
+       for the extra winner rows so everything stays on one page */
+    aside[data-count="8"],aside[data-count="9"],aside[data-count="10"]{
+      display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;align-content:start;
+    }
+    aside[data-count="8"] .wall-head,
+    aside[data-count="9"] .wall-head,
+    aside[data-count="10"] .wall-head{grid-column:1/-1;margin-bottom:2px}
+    aside[data-count="8"] .wall-actions,
+    aside[data-count="9"] .wall-actions,
+    aside[data-count="10"] .wall-actions{display:contents}
+    aside[data-count="8"] .btn,
+    aside[data-count="9"] .btn,
+    aside[data-count="10"] .btn{padding:9px 8px;font-size:14px;line-height:1.3}
+    aside[data-count="8"] #winnersWall,
+    aside[data-count="9"] #winnersWall,
+    aside[data-count="10"] #winnersWall{grid-column:1/-1}
+  }
+  @media (min-width:1021px) and (min-height:980px){
+    :root{--pamt-fs:31px;--tab-amt-fs:25px}
+  }
+  @media (min-width:1021px) and (max-height:820px){
+    :root{--pamt-fs:23px;--tab-amt-fs:20px}
+  }
+  @media (min-width:1021px) and (max-height:700px){
+    :root{--pamt-fs:21px;--tab-amt-fs:18.5px}
+  }
+  @media (max-width:600px){
+    :root{--pamt-fs:26px;--tab-amt-fs:21px}
+    /* phone stacks/wraps, so amounts stay big even with many prizes */
+    #winnersWall[data-count],#prizeTabs[data-count]{--amt-scale:.95}
+    #winnersWall[data-count] .pname{font-size:18px}
+  }
+
+  /* ---------- iPad / fit-to-viewport stage ----------
+     The stage is a fixed-height flex column (100dvh): header, stats,
+     stage + winners wall and the region strip always share exactly one
+     screen — iPad 1024×768 / 1180×820 / 1366×1024 and 16:9 alike.
+     The drum viewport and the winner rows are the flexible parts, so
+     shorter screens shrink the reel instead of pushing the bottom
+     region stats off-screen. Management/settings keep normal scrolling.
+     Safe margins: extra top padding plus a left indent on the title
+     block keep the title and subtitle clear of the app chrome (the
+     close ✕ overlaid at the top-left in fullscreen). */
+  .header-main{padding-left:56px}
+  @media (min-width:701px){
+    :root{
+      --pamt-fs:clamp(18px,2.9vh,31px);
+      --tab-amt-fs:clamp(15px,2.5vh,25px);
+    }
+    .wrap{
+      width:min(1960px,100%);
+      padding:clamp(38px,4.5vh,52px) 14px 30px;
+      padding-top:max(clamp(38px,4.5vh,52px),calc(env(safe-area-inset-top,0px) + 18px));
+    }
+    :fullscreen .wrap{width:100%}
+    /* prize tabs: always one row, columns share the width evenly */
+    .prize-tabs{grid-template-columns:repeat(var(--prize-count,5),minmax(0,1fr))}
+    .prize-tab{min-width:0}
+    /* region stats: always one row of equal cells, never wraps */
+    .regions-grid{grid-template-columns:repeat(var(--region-count,8),minmax(0,1fr))}
+    .region-cell{min-width:0}
+    .region-cell .rname{font-size:clamp(13px,min(1.15vw,2vh),17px)}
+    .region-cell .rcount{font-size:clamp(21px,min(2vw,3.6vh),38px)}
+    .region-cell .rstatus{font-size:clamp(11.5px,min(1vw,1.8vh),14.5px)}
+  }
+  /* one-screen lock (iPad heights and up); shorter windows scroll
+     normally instead of clipping or overlapping blocks */
+  @media (min-width:701px) and (min-height:641px){
+    body.stage-active{height:100vh;height:100dvh;overflow:hidden;padding-bottom:0}
+    body.stage-active .wrap{
+      height:100%;display:flex;flex-direction:column;
+      padding-bottom:max(10px,env(safe-area-inset-bottom,0px));
+    }
+    body.stage-active header,
+    body.stage-active .stats{flex:0 0 auto}
+    body.stage-active #view-stage.show{
+      display:flex;flex-direction:column;flex:1 1 auto;min-height:0;
+    }
+    body.stage-active .main-grid{
+      flex:1 1 auto;min-height:0;align-items:stretch;
+      grid-template-rows:minmax(0,1fr);
+    }
+    body.stage-active .main-grid>.card{min-height:0;overflow:hidden}
+    body.stage-active .regions-card{flex:0 0 auto}
+    body.stage-active footer{display:none}
+    .stage{display:flex;flex-direction:column;min-height:0}
+    .stage-head,.demo-note,.win-banner,.draw-btn,.action-menu,.prize-tabs{flex:0 0 auto}
+    .drum-box{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+    .drum-viewport{flex:1 1 auto;min-height:78px;height:auto}
+    .main-grid>aside{display:flex;flex-direction:column;min-height:0}
+    #winnersWall{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
+    .winner-row{flex:1 1 0;min-height:0}
+  }
+  /* tablet widths (iPad portrait & landscape): stage and wall stay
+     side by side with vw-scaled type instead of stacking off-screen */
+  @media (min-width:701px) and (max-width:1020px){
+    .wrap{padding-left:12px;padding-right:12px}
+    header{flex-wrap:nowrap;align-items:center;margin-bottom:8px;gap:12px}
+    .header-main{flex:0 0 auto}
+    h1{font-size:clamp(24px,3.5vw,34px);white-space:nowrap}
+    .rule{margin:5px 0 4px}
+    .subtitle{display:block;font-size:13px;white-space:nowrap}
+    header .subtitle2{display:none}
+    header .topbar{flex:1 1 auto;min-width:0;flex-wrap:wrap;justify-content:flex-end;gap:7px;margin:0}
+    .pill{min-height:0;padding:7px 10px;font-size:12.5px;white-space:nowrap}
+    .volume-pill{min-height:0;padding:6px 9px;font-size:12.5px;white-space:nowrap}
+    .volume-pill input[type=range]{width:52px}
+    .stats{grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:10px}
+    .stat{padding:7px 12px;border-radius:14px}
+    .stat .label{font-size:12.5px;white-space:nowrap}
+    .stat .value{font-size:clamp(22px,3.4vh,34px);line-height:1.05;white-space:nowrap}
+    .main-grid{grid-template-columns:minmax(0,1.7fr) minmax(258px,1fr);gap:12px}
+    .card{padding:14px 16px;border-radius:20px}
+    .card h2{font-size:21px;white-space:nowrap}
+    .stage-head{flex-wrap:wrap;gap:8px 14px}
+    .badge{font-size:12.5px;padding:5px 12px;white-space:nowrap}
+    .prize-head{flex-wrap:wrap;gap:4px 14px}
+    .prize-name{font-size:clamp(30px,min(4vw,4.6vh),42px);white-space:nowrap}
+    .prize-amount{font-size:clamp(21px,min(2.8vw,3.4vh),30px);white-space:nowrap}
+    .demo-note{max-width:none;margin:8px auto 0;padding:5px 12px;font-size:12.5px}
+    .drum-box{margin-top:10px;padding:8px 12px 6px}
+    .drum-hint{font-size:13.5px;min-height:19px;margin-bottom:2px}
+    :root{--drum-fs:clamp(34px,min(5.2vw,6.2vh),58px)}
+    .win-banner{min-height:26px;margin:6px 0 0;font-size:clamp(16px,2vw,21px);line-height:1.35}
+    .draw-btn{align-self:center;margin-top:8px;padding:11px 44px;font-size:clamp(20px,2.6vw,27px)}
+    .action-menu{margin-top:8px;gap:10px;flex-wrap:nowrap}
+    .action-menu .btn{flex:1 1 0;min-width:0;padding:12px 6px;font-size:15px;white-space:nowrap}
+    .prize-tabs{margin-top:12px;gap:8px}
+    .prize-tab{padding:7px 4px;font-size:14px;line-height:1.3}
+    .wall-head{margin-bottom:9px}
+    .wall-actions{gap:9px;margin-bottom:9px}
+    .btn{min-height:0;padding:10px 12px;font-size:14.5px}
+    .winner-row{padding:7px 13px;margin-top:7px;border-radius:14px}
+    .winner-row .pname{font-size:16px}
+    .winner-row .who{gap:3px 10px}
+    .winner-row .who .wname{font-size:clamp(19px,2.4vw,24px)}
+    .winner-row .who .wregion{font-size:clamp(14.5px,1.9vw,18px)}
+    .winner-row .pending{font-size:14.5px}
+    .regions-card{margin-top:12px;padding:11px 16px;display:flex;flex-direction:column;gap:9px}
+    .regions-head{flex-direction:row;align-items:center;justify-content:space-between;gap:12px;margin:0;flex-wrap:nowrap}
+    .regions-head h2{white-space:nowrap}
+    .regions-head .badge{white-space:nowrap}
+    .regions-grid{gap:8px}
+    .region-cell{padding:7px 4px;gap:2px 6px;border-radius:14px}
+    .key-hint{display:none}
+  }
+  /* phone: keep the stacked layout, but still clear the top-left chrome */
+  @media (max-width:700px){
+    .wrap{padding-top:max(46px,calc(env(safe-area-inset-top,0px) + 20px))}
+    .header-main{padding-left:52px}
+  }
 </style>
 </head>
-<body>
+<body class="stage-active">
 <canvas id="confetti"></canvas>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -1804,7 +2054,15 @@ function setDrumItems(items, centerIndex, winnerIndex){
     return (idx>=0&&idx<items.length)?items[idx]:null;
   },winnerIndex);
 }
+/* The drum viewport flexes with the screen height; keep the row height
+   (--item-h, also the gold window height) matched to it. */
+function fitDrumItemHeight(){
+  var vp=document.getElementById("drumViewport");
+  if(!vp||vp.clientHeight<40) return;
+  document.documentElement.style.setProperty("--item-h",(vp.clientHeight/2.6).toFixed(1)+"px");
+}
 function renderDrumIdle(){
+  fitDrumItemHeight();
   var pool=eligible();
   var prize=currentPrize();
   var hint=document.getElementById("drumHint");
@@ -2132,10 +2390,14 @@ function renderStageHead(){
 }
 function renderPrizeTabs(){
   var prize=currentPrize();
-  document.getElementById("prizeTabs").innerHTML=state.prizes.map(function(p){
+  var tabsEl=document.getElementById("prizeTabs");
+  tabsEl.setAttribute("data-count",String(Math.min(state.prizes.length,10)));
+  tabsEl.style.setProperty("--prize-count",String(Math.max(1,state.prizes.length)));
+  tabsEl.innerHTML=state.prizes.map(function(p){
     var w=state.winners[p.id];
     var cls="prize-tab"+(prize&&p.id===prize.id?" current":"")+(w?" done":"");
-    var sub=w?("✅ 已抽出："+esc(w.name)+(winnerMeta(w).region?"・📍"+esc(winnerMeta(w).region):"")):money(p.amount);
+    var amtHtml='<span class="amt-num">'+money(p.amount)+'</span>';
+    var sub=w?(amtHtml+'<span class="amt-who">✅ 已抽出：'+esc(w.name)+(winnerMeta(w).region?"・📍"+esc(winnerMeta(w).region):"")+'</span>'):amtHtml;
     return '<button type="button" class="'+cls+'" data-prize="'+esc(p.id)+'" '+(rolling?"disabled":"")+'>'+
       esc(p.name)+'<span class="amt">'+sub+'</span></button>';
   }).join("");
@@ -2151,19 +2413,24 @@ function renderPrizeTabs(){
 }
 function renderWall(){
   var ordered=state.prizes.slice().reverse();
-  document.getElementById("winnersWall").innerHTML=ordered.map(function(p){
+  var wallEl=document.getElementById("winnersWall");
+  wallEl.setAttribute("data-count",String(Math.min(state.prizes.length,10)));
+  var wallAside=wallEl.closest("aside");
+  if(wallAside) wallAside.setAttribute("data-count",String(Math.min(state.prizes.length,10)));
+  wallEl.innerHTML=ordered.map(function(p){
     var w=state.winners[p.id];
     var right=w
       ? '<div class="who"><span class="wname">'+esc(w.name)+'</span>'+(winnerMetaText(w)?'<span class="wregion">'+esc(winnerMetaText(w))+'</span>':"")+'</div>'
       : '<div class="pending">尚未抽出</div>';
     return '<div class="winner-row'+(w?" filled":"")+'"><div>'+
       '<div class="pname">'+prizeIcon(p)+' '+esc(p.name)+'</div>'+
-      '<div class="pamt">獎金 '+money(p.amount)+'</div></div>'+right+'</div>';
+      '<div class="pamt">獎金 <span class="amt-num">'+money(p.amount)+'</span></div></div>'+right+'</div>';
   }).join("");
 }
 function renderRegions(){
   var won=winnerPids();
   document.getElementById("regionsBadge").textContent="涵蓋 "+state.regions.length+" 大區域・依各區參賽人數比例平衡分配獎項";
+  document.getElementById("regionsGrid").style.setProperty("--region-count",String(Math.max(1,state.regions.length)));
   document.getElementById("regionsGrid").innerHTML=state.regions.map(function(r){
     var total=state.participants.filter(function(p){return p.region===r;}).length;
     var remain=state.participants.filter(function(p){return p.region===r&&!won[p.id]&&!p.excluded;}).length;
@@ -2382,6 +2649,8 @@ function renderAll(){
 /* ---------- view switching ---------- */
 function switchView(name){
   if(rolling){ toast("滾動抽獎中，先抽完這個獎項再切換頁面"); return; }
+  /* Only the stage is locked to one screen; management/settings scroll. */
+  document.body.classList.toggle("stage-active",name==="stage");
   ["stage","people","settings"].forEach(function(v){
     document.getElementById("view-"+v).classList.toggle("show",v===name);
   });
@@ -2429,15 +2698,20 @@ document.getElementById("fullscreenBtn").addEventListener("click",function(){
 });
 document.addEventListener("fullscreenchange",function(){
   document.getElementById("fullscreenBtn").textContent=document.fullscreenElement?"⛶ 結束全螢幕":"⛶ 全螢幕";
+  fitDrumItemHeight();
   if(!rolling) setTimeout(renderDrumIdle,60);
 });
 /* Drum item height scales with viewport height: re-centre after resize/zoom. */
 var drumResizeTimer=null;
-window.addEventListener("resize",function(){
+function onViewportResize(){
+  fitDrumItemHeight();
   if(rolling) return;
   clearTimeout(drumResizeTimer);
   drumResizeTimer=setTimeout(renderDrumIdle,120);
-});
+}
+window.addEventListener("resize",onViewportResize);
+window.addEventListener("orientationchange",onViewportResize);
+if(window.visualViewport) window.visualViewport.addEventListener("resize",onViewportResize);
 document.getElementById("drawBtn").addEventListener("click",onDrawButton);
 document.addEventListener("keydown",function(e){
   if(e.code!=="Space"&&e.key!==" ") return;
