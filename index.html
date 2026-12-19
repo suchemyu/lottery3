@@ -322,6 +322,7 @@
   .table-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
   .table-head h3{margin:0;font-size:22px;font-weight:900}
   .table-head input{flex:0 1 340px}
+  .table-head .restore-all-btn{flex:0 1 auto;white-space:nowrap}
   .ptable-wrap{overflow:auto;border:1px solid var(--line-soft);border-radius:16px;max-height:620px}
   table.ptable{width:100%;border-collapse:collapse;min-width:760px}
   .ptable th,.ptable td{padding:13px 16px;text-align:left;border-bottom:1px solid rgba(255,255,255,.07);vertical-align:middle}
@@ -361,6 +362,7 @@
     .region-add-row{grid-template-columns:1fr}
     .action-menu .btn{flex:1 1 100%}
     .table-head input{flex:1 1 100%}
+    .table-head .restore-all-btn{flex:1 1 100%}
     table.ptable{min-width:0}
     .ptable th,.ptable td{padding:10px 7px;font-size:14px;word-break:break-word}
     .ptable th:nth-child(1),.ptable td:nth-child(1){display:none}
@@ -1300,10 +1302,11 @@
     <section class="mini-card" aria-label="目前參賽者清單">
       <div class="table-head">
         <h3>👥 目前參賽者清單 <span id="peopleCount" style="color:var(--muted);font-size:16px"></span></h3>
+        <button class="btn green restore-all-btn" id="restoreAllExcludedBtn" type="button">↩️ 一鍵全部恢復可抽獎</button>
         <input type="text" id="peopleSearch" placeholder="搜尋姓名、區域或指導教練" autocomplete="off">
       </div>
       <div class="ptable-wrap" id="peopleList"></div>
-      <p class="hint">「排除」者不參與抽獎、也不計入剩餘可抽人數，但會保留在清單中，隨時可按「恢復」。已中獎者不能排除或刪除，如需更動請先重抽該獎項或全部重新抽獎。</p>
+      <p class="hint">「排除」者不參與抽獎、也不計入剩餘可抽人數，但會保留在清單中，隨時可按「恢復」；也可以按上方「一鍵全部恢復可抽獎」，一次恢復所有已排除者（已中獎者不受影響）。已中獎者不能排除或刪除，如需更動請先重抽該獎項或全部重新抽獎。</p>
     </section>
   </div>
 
@@ -1518,6 +1521,12 @@ function winnerPids(){
 function eligible(){
   var won=winnerPids();
   return state.participants.filter(function(p){ return !won[p.id] && !p.excluded; });
+}
+/* Excluded participants who can be restored in one tap. Winners are never
+   included, so restoring all excluded people leaves winners untouched. */
+function restorableExcluded(){
+  var won=winnerPids();
+  return state.participants.filter(function(p){ return p.excluded && !won[p.id]; });
 }
 function currentPrize(){
   var p = state.prizes.filter(function(x){return x.id===state.currentPrizeId;})[0];
@@ -2519,6 +2528,9 @@ function renderRegionSelects(){
 var editingId=null;
 function renderPeople(){
   document.getElementById("demoAlert").classList.toggle("show",!!state.isDemo);
+  var excludedCount=restorableExcluded().length;
+  document.getElementById("restoreAllExcludedBtn").textContent=
+    "↩️ 一鍵全部恢復可抽獎"+(excludedCount?"（已排除 "+excludedCount+" 人）":"");
   var q=(document.getElementById("peopleSearch").value||"").trim();
   var wonPrizeByPid={};
   state.prizes.forEach(function(p){
@@ -3018,6 +3030,20 @@ function doImport(overwrite){
 document.getElementById("appendImportBtn").addEventListener("click",function(){ doImport(false); });
 document.getElementById("overwriteImportBtn").addEventListener("click",function(){ doImport(true); });
 document.getElementById("peopleSearch").addEventListener("input",renderPeople);
+document.getElementById("restoreAllExcludedBtn").addEventListener("click",function(){
+  var targets=restorableExcluded();
+  if(targets.length===0){ toast("目前沒有被排除的參賽者，無需恢復"); return; }
+  confirmModal("一鍵全部恢復可抽獎",
+    "確定要將目前已排除的 "+targets.length+" 位參賽者全部恢復為可抽獎嗎？已中獎者不受影響，仍維持已中獎狀態。",
+    "全部恢復",function(){
+      var won=winnerPids(), restored=0;
+      state.participants.forEach(function(p){
+        if(p.excluded && !won[p.id]){ p.excluded=false; restored++; }
+      });
+      save(); renderAll();
+      toast("已一鍵恢復 "+restored+" 位參賽者，現在都可抽獎 ✅");
+    });
+});
 document.getElementById("clearPeopleBtn").addEventListener("click",function(){
   if(state.participants.length===0){ toast("名單已經是空的"); return; }
   confirmModal("清空全部名單","確定要清空全部 "+state.participants.length+" 位參賽者嗎？得獎紀錄也會一併清除。","清空全部名單",function(){
