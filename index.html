@@ -1134,6 +1134,21 @@
     .wrap{padding-top:max(46px,calc(env(safe-area-inset-top,0px) + 20px))}
     .header-main{padding-left:52px}
   }
+
+  /* ---------- editable event title ----------
+     Custom main/sub titles shrink to fit the header block (JS fitHeader)
+     instead of truncating or pushing the nav / region stats off the
+     one-page stage; the left indent keeps them clear of the ✕ chrome. */
+  .header-main{min-width:0}
+  @media (min-width:701px){
+    .header-main{flex:0 0 auto;max-width:62%}
+    h1,.subtitle{max-width:100%}
+    .header-main.subtitle-long .subtitle2{display:none}
+  }
+  h1.wrap-fallback,.subtitle.wrap-fallback{white-space:normal;overflow-wrap:break-word}
+  .title-form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .title-form label.f{color:var(--text);font-size:15px}
+  @media (max-width:700px){.title-form{grid-template-columns:1fr}}
 </style>
 </head>
 <body class="stage-active">
@@ -1167,9 +1182,9 @@
 <div class="wrap">
   <header>
     <div class="header-main">
-      <h1 aria-label="P-ONE 團隊 體重管理挑戰賽">P-ONE 團隊 <svg class="trophy-icon" aria-hidden="true"><use href="#icon-trophy"/></svg> 體重管理挑戰賽</h1>
+      <h1 id="eventTitle" aria-label="P-ONE 團隊 體重管理挑戰賽">P-ONE 團隊 <svg class="trophy-icon" aria-hidden="true"><use href="#icon-trophy"/></svg> 體重管理挑戰賽</h1>
       <div class="rule"></div>
-      <p class="subtitle">現金特別獎現場抽獎系統・一次一獎依序揭曉・中獎即排除不重複</p>
+      <p class="subtitle" id="eventSubtitle">現金特別獎現場抽獎系統・一次一獎依序揭曉・中獎即排除不重複</p>
       <p class="subtitle2">打造事業運轉・絕佳創業機會</p>
     </div>
     <nav class="topbar" aria-label="主要功能">
@@ -1266,7 +1281,7 @@
           <button class="btn" id="restoreBtn" type="button">📤 匯入備份還原</button>
           <input type="file" id="restoreFile" accept=".json,application/json" hidden>
         </div>
-        <p class="hint">完整備份包含名單（含教練與排除狀態）、獎項、區域與抽獎進度，可帶到活動電腦還原。</p>
+        <p class="hint">完整備份包含活動主／副標題、名單（含教練與排除狀態）、獎項、區域與抽獎進度，可帶到活動電腦還原。</p>
       </section>
 
       <section class="mini-card" aria-label="從 Excel 批次貼上名單">
@@ -1295,6 +1310,28 @@
   <!-- ===== 設定 ===== -->
   <div class="view" id="view-settings">
     <div class="settings-stack">
+      <section class="mini-card" aria-label="活動標題設定">
+        <div class="settings-head">
+          <h3>🏆 活動標題設定</h3>
+          <span class="badge">主舞台即時同步</span>
+        </div>
+        <div class="title-form">
+          <div>
+            <label class="f" for="eventTitleInput">活動主標題</label>
+            <input type="text" id="eventTitleInput" maxlength="60" placeholder="P-ONE 團隊 體重管理挑戰賽" autocomplete="off">
+          </div>
+          <div>
+            <label class="f" for="eventSubtitleInput">活動副標題</label>
+            <input type="text" id="eventSubtitleInput" maxlength="90" placeholder="現金特別獎現場抽獎系統・一次一獎依序揭曉・中獎即排除不重複" autocomplete="off">
+          </div>
+        </div>
+        <div class="btn-row" style="justify-content:flex-start">
+          <button class="btn gold" id="saveTitleBtn" type="button" style="flex:0 1 240px">💾 儲存標題</button>
+          <button class="btn" id="restoreTitleBtn" type="button" style="flex:0 1 240px">🔄 恢復預設標題</button>
+        </div>
+        <p class="hint">輸入時主舞台標題會即時同步並自動保存，重新整理不會遺失；標題太長會自動縮小字級完整顯示，不會被截斷。全部重新抽獎、重設進度與恢復出廠設定都不會重置自訂標題，完整備份也會包含標題。</p>
+      </section>
+
       <section class="mini-card" aria-label="特別獎名稱與獎金額設定">
         <div class="settings-head">
           <h3>⚙️ 特別獎名稱與獎金額設定</h3>
@@ -1356,6 +1393,8 @@
 (function(){
 "use strict";
 var STORAGE_KEY = "pone-weight-challenge-lottery-v1";
+var DEFAULT_EVENT_TITLE = "P-ONE 團隊 體重管理挑戰賽";
+var DEFAULT_EVENT_SUBTITLE = "現金特別獎現場抽獎系統・一次一獎依序揭曉・中獎即排除不重複";
 var DEFAULT_REGIONS = ["台北區","桃園區","樹林區","台中海線","彰化區","彰化二區","台南區","高雄區"];
 var DEMO_DISTRIBUTION = [["台北區",4],["桃園區",3],["樹林區",3],["台中海線",3],["彰化區",4],["彰化二區",2],["台南區",2],["高雄區",3]];
 
@@ -1383,6 +1422,8 @@ function defaultPrizes(){
   ];
 }
 function normalizeState(s){
+  s.eventTitle=(typeof s.eventTitle==="string"&&s.eventTitle.trim())?s.eventTitle.slice(0,60):DEFAULT_EVENT_TITLE;
+  s.eventSubtitle=(typeof s.eventSubtitle==="string"&&s.eventSubtitle.trim())?s.eventSubtitle.slice(0,90):DEFAULT_EVENT_SUBTITLE;
   s.winners=s.winners||{};
   if(typeof s.soundOn!=="boolean") s.soundOn=true;
   if(typeof s.volume!=="number"||isNaN(s.volume)) s.volume=0.8;
@@ -1437,6 +1478,8 @@ function normalizeState(s){
 }
 function defaultState(){
   return {
+    eventTitle: DEFAULT_EVENT_TITLE,
+    eventSubtitle: DEFAULT_EVENT_SUBTITLE,
     participants: demoParticipants(),
     prizes: defaultPrizes(),
     regions: DEFAULT_REGIONS.slice(),
@@ -2560,7 +2603,77 @@ function renderPeople(){
   });
 }
 
+/* ---------- editable event title ---------- */
+function eventTitleText(){
+  var t=(state.eventTitle||"").trim();
+  return t||DEFAULT_EVENT_TITLE;
+}
+function eventSubtitleText(){
+  var t=(state.eventSubtitle||"").trim();
+  return t||DEFAULT_EVENT_SUBTITLE;
+}
+function renderHeader(){
+  var title=eventTitleText();
+  var h1=document.getElementById("eventTitle");
+  var trophy='<svg class="trophy-icon" aria-hidden="true"><use href="#icon-trophy"/></svg>';
+  var cut=title.lastIndexOf(" ");
+  if(cut>0&&cut<title.length-1){
+    h1.innerHTML=esc(title.slice(0,cut))+" "+trophy+" "+esc(title.slice(cut+1));
+  }else{
+    h1.innerHTML=trophy+" "+esc(title);
+  }
+  h1.setAttribute("aria-label",title);
+  document.getElementById("eventSubtitle").textContent=eventSubtitleText();
+  document.title=(title===DEFAULT_EVENT_TITLE)
+    ? "P-ONE 團隊 體重管理挑戰賽 現金特別獎抽獎" : title;
+  fitHeader();
+}
+/* Shrink the title/subtitle font until the whole line fits the header
+   block, so a long custom title is never truncated, never slides under
+   the top-left close chrome, and never pushes the stage off one page.
+   Only if even the minimum size overflows does the line wrap. */
+function fitHeader(){
+  var main=document.querySelector(".header-main");
+  if(!main) return;
+  var els=[
+    {el:document.getElementById("eventTitle"),min:17},
+    {el:document.getElementById("eventSubtitle"),min:11}
+  ];
+  els.forEach(function(item){ item.el.style.fontSize=""; item.el.classList.remove("wrap-fallback"); });
+  main.classList.remove("subtitle-long");
+  if(window.innerWidth<701) return;
+  var cs=window.getComputedStyle(main);
+  var avail=main.clientWidth-parseFloat(cs.paddingLeft||0)-parseFloat(cs.paddingRight||0);
+  if(avail<80) return;
+  els.forEach(function(item,index){
+    var el=item.el;
+    var contentW=Math.max(el.scrollWidth,el.getBoundingClientRect().width);
+    if(contentW<=avail) return;
+    var fs=parseFloat(window.getComputedStyle(el).fontSize)||16;
+    var size=Math.max(item.min,Math.floor(fs*(avail-2)/contentW));
+    el.style.fontSize=size+"px";
+    while(size>item.min&&Math.max(el.scrollWidth,el.getBoundingClientRect().width)>avail){
+      size--; el.style.fontSize=size+"px";
+    }
+    if(index===1) main.classList.add("subtitle-long");
+    if(Math.max(el.scrollWidth,el.getBoundingClientRect().width)>avail+1){
+      el.classList.add("wrap-fallback");
+    }
+  });
+  /* hide the slogan rather than letting it wrap and grow the header */
+  var slogan=main.querySelector(".subtitle2");
+  var sub=document.getElementById("eventSubtitle");
+  if(slogan&&slogan.getBoundingClientRect().width>0&&
+     sub.getBoundingClientRect().width+16+slogan.getBoundingClientRect().width>avail+1){
+    main.classList.add("subtitle-long");
+  }
+}
+
 function renderSettings(){
+  var titleInput=document.getElementById("eventTitleInput");
+  if(titleInput&&document.activeElement!==titleInput) titleInput.value=eventTitleText();
+  var subtitleInput=document.getElementById("eventSubtitleInput");
+  if(subtitleInput&&document.activeElement!==subtitleInput) subtitleInput.value=eventSubtitleText();
   var first=state.prizes[0];
   document.getElementById("addPrizeHint").textContent=first
     ? "新增獎項將排在「"+first.name+"」前面（最先抽出）"
@@ -2634,6 +2747,7 @@ function renderSound(){
   document.getElementById("volumeIcon").textContent=!state.soundOn||pct===0?"🔇":(pct<45?"🔉":"🔊");
 }
 function renderAll(){
+  renderHeader();
   renderSound();
   renderStats();
   renderStageHead();
@@ -2770,7 +2884,7 @@ function copyText(text,okMsg){
 }
 document.getElementById("copyWinnersBtn").addEventListener("click",function(){
   if(rolling) return;
-  var lines=["🏆 P-ONE 團隊 體重管理挑戰賽 現金特別獎得獎名單"];
+  var lines=["🏆 "+eventTitleText()+" 現金特別獎得獎名單"];
   state.prizes.slice().reverse().forEach(function(p){
     var w=state.winners[p.id];
     lines.push(prizeIcon(p)+" "+p.name+"（獎金 "+money(p.amount)+"）："+(w?(w.name+(winnerMetaText(w)?"（"+winnerMetaText(w)+"）":"")):"尚未抽出"));
@@ -2932,6 +3046,37 @@ document.getElementById("restoreFile").addEventListener("change",function(e){
 });
 
 /* ---------- settings actions ---------- */
+["eventTitleInput","eventSubtitleInput"].forEach(function(id){
+  var input=document.getElementById(id);
+  input.addEventListener("input",function(){
+    state.eventTitle=document.getElementById("eventTitleInput").value;
+    state.eventSubtitle=document.getElementById("eventSubtitleInput").value;
+    save(); renderHeader();
+  });
+  input.addEventListener("keydown",function(e){
+    if(e.key==="Enter") document.getElementById("saveTitleBtn").click();
+  });
+});
+document.getElementById("saveTitleBtn").addEventListener("click",function(){
+  var title=document.getElementById("eventTitleInput").value.trim();
+  var subtitle=document.getElementById("eventSubtitleInput").value.trim();
+  state.eventTitle=title||DEFAULT_EVENT_TITLE;
+  state.eventSubtitle=subtitle||DEFAULT_EVENT_SUBTITLE;
+  document.getElementById("eventTitleInput").value=state.eventTitle;
+  document.getElementById("eventSubtitleInput").value=state.eventSubtitle;
+  uiConfirm();
+  save(); renderHeader();
+  toast(title&&subtitle?"活動標題已儲存，主舞台已同步 ✅":"標題不能空白，已恢復預設標題");
+});
+document.getElementById("restoreTitleBtn").addEventListener("click",function(){
+  state.eventTitle=DEFAULT_EVENT_TITLE;
+  state.eventSubtitle=DEFAULT_EVENT_SUBTITLE;
+  document.getElementById("eventTitleInput").value=state.eventTitle;
+  document.getElementById("eventSubtitleInput").value=state.eventSubtitle;
+  uiClick();
+  save(); renderHeader();
+  toast("已恢復預設標題");
+});
 document.getElementById("addPrizeBtn").addEventListener("click",function(){
   var name=document.getElementById("newPrizeName").value.trim();
   var amount=Math.max(0,Number(document.getElementById("newPrizeAmount").value)||0);
@@ -2998,14 +3143,17 @@ document.getElementById("newRegionName").addEventListener("keydown",function(e){
   if(e.key==="Enter") document.getElementById("addRegionBtn").click();
 });
 document.getElementById("factoryResetBtn").addEventListener("click",function(){
-  confirmModal("恢復出廠設定","確定要清掉這台電腦上保存的名單、設定與抽獎進度，回到示範名單狀態嗎？此動作無法復原。","恢復出廠",function(){
+  confirmModal("恢復出廠設定","確定要清掉這台電腦上保存的名單、設定與抽獎進度，回到示範名單狀態嗎？自訂活動標題會保留（可用「恢復預設標題」還原）。此動作無法復原。","恢復出廠",function(){
+    var keepTitle=state.eventTitle, keepSubtitle=state.eventSubtitle;
     state=defaultState();
+    state.eventTitle=keepTitle; state.eventSubtitle=keepSubtitle;
     drumMode="idle"; lastWin=null;
     save(); renderAll(); toast("已恢復出廠設定");
   });
 });
 
-window.addEventListener("resize",function(){ if(!rolling) renderDrumIdle(); });
+window.addEventListener("resize",function(){ fitHeader(); if(!rolling) renderDrumIdle(); });
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ fitHeader(); });
 
 save();
 renderAll();
