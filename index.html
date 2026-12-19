@@ -334,9 +334,12 @@
   .status-pill{display:inline-flex;padding:4px 13px;border-radius:999px;font-size:13.5px;font-weight:900;border:1px solid}
   .status-pill.ok{color:#34d399;border-color:rgba(52,211,153,.55);background:rgba(52,211,153,.1)}
   .status-pill.won{color:#3a2a05;border-color:var(--gold);background:var(--gold)}
-  .status-pill.excluded{color:#cbd5e1;border-color:rgba(148,163,184,.6);background:rgba(148,163,184,.14)}
+  .status-pill.excluded{color:#ffb340;border-color:rgba(255,159,26,.9);background:rgba(255,138,0,.18)}
   .op-cell{display:flex;gap:8px;justify-content:flex-end}
   .icon-btn.del-solid{background:linear-gradient(180deg,#f04b5a,#d92b3a);border-color:#f04b5a;color:#fff}
+  .icon-btn.restore-solid{background:linear-gradient(180deg,#ffc93f,#ff8a00);border-color:#ffd166;color:#2b1600;font-weight:900;box-shadow:0 0 0 1px rgba(255,209,102,.35),0 4px 14px rgba(255,138,0,.35)}
+  .icon-btn.restore-solid:hover{background:linear-gradient(180deg,#ffd95e,#ffa01f);border-color:#ffe29a;color:#2b1600}
+  .icon-btn.restore-solid:focus-visible{outline:3px solid #ffe29a;outline-offset:2px}
   .settings-stack{display:grid;gap:18px}
   .settings-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px}
   .settings-head h3{margin:0;font-size:22px;font-weight:900}
@@ -2567,7 +2570,7 @@ function renderPeople(){
       : (p.excluded?'<span class="status-pill excluded">已排除</span>':'<span class="status-pill ok">可抽獎</span>');
     var toggleBtn=wonName
       ? '<button type="button" class="icon-btn" disabled title="已中獎者不能排除，請先重抽該獎項">排除</button>'
-      : '<button type="button" class="icon-btn" data-toggle-exclude="'+esc(p.id)+'">'+(p.excluded?"恢復":"排除")+'</button>';
+      : '<button type="button" class="icon-btn'+(p.excluded?" restore-solid":"")+'" data-toggle-exclude="'+esc(p.id)+'"'+(p.excluded?' title="恢復抽獎資格"':"")+'>'+(p.excluded?"恢復":"排除")+'</button>';
     return '<tr><td class="muted-cell">'+idx+'</td>'+
       '<td class="pname-cell">'+esc(p.name)+'</td>'+
       '<td>'+esc(p.region)+'</td>'+
