@@ -1802,21 +1802,28 @@ function bellNote(freq,when,vol){
    abruptly, the ticks just space out. Lock-in ding, then ~2s of
    applause/cheer celebration (see fanfare). */
 var reelSoundMode="idle"; /* idle | spin | decel */
-/* Soft launch cue only — a clean low thud and a gentle rising tone,
-   no whoosh and no ratchet; the ticks themselves take over from here. */
+/* Launch cue only — a clean low thud and a gentle rising tone, no
+   whoosh and no ratchet; the ticks themselves take over from here.
+   Raised ~1.5x with the louder reel ticks so the whole rolling phase
+   carries across the venue, still far under the celebration level. */
 function startSound(){
   if(!state.soundOn) return;
   ensureAudio();
   reelSoundMode="spin";
-  drumHit(0,0.08,true);
-  voice({freq:392,freqEnd:587.33,dur:0.22,vol:0.045,attack:0.01,reverb:0.25,
+  drumHit(0,0.12,true);
+  voice({freq:392,freqEnd:587.33,dur:0.22,vol:0.07,attack:0.01,reverb:0.25,
     partials:[[1,1,"triangle",0],[2,0.18,"sine",0]]});
 }
-/* One gentle tick per name passing the centre window, identical in
+/* One clean tick per name passing the centre window, identical in
    every phase. Density follows the reel speed on its own (denser while
-   accelerating, regular at full speed, sparser while decelerating) and
-   the volume only eases up slightly with speed, capped at the same
-   quiet level the deceleration ticks always peaked at. */
+   accelerating, regular at full speed, sparser while decelerating).
+   Volume is ~1.9x the previous gentle level (0.026 slow → 0.088 at
+   full speed) so it stays clearly audible through acceleration,
+   full speed and deceleration on venue speakers, with a slightly
+   longer body for presence. Same clean triangle tick, no noise bed:
+   even stacked with its transient it peaks around 0.13 before the
+   master chain, so the compressor/limiter headroom is untouched and
+   the lock-in ding + applause celebration still sit well above it. */
 var lastTickSoundAt=0;
 function tickSound(vel,remaining,force){
   if(!state.soundOn) return;
@@ -1824,20 +1831,20 @@ function tickSound(vel,remaining,force){
   if(!force&&now-lastTickSoundAt<40) return;
   lastTickSoundAt=now;
   var speed=Math.max(0,Math.min(1,(vel||0)/16));
-  var v=0.013+0.034*speed;
-  voice({freq:500+speed*230,dur:0.035,vol:v,attack:0.004,
-    filterFreq:1800,reverb:0.03,
+  var v=0.026+0.062*speed;
+  voice({freq:500+speed*230,dur:0.045,vol:v,attack:0.004,
+    filterFreq:1800,reverb:0.04,
     partials:[[1,1,"triangle",0],[2.7,0.16,"sine",0]]});
-  noiseBurst({dur:0.022,vol:v*0.45,filterType:"bandpass",
+  noiseBurst({dur:0.028,vol:v*0.45,filterType:"bandpass",
     freq:1400+speed*500,q:1.2,attack:0.003});
 }
-/* Pressing 抽出得獎者: just a soft low thud marking the press; the same
-   gentle ticks continue, spacing out and weakening as the reel slows. */
+/* Pressing 抽出得獎者: just a low thud marking the press; the same
+   clean ticks continue, spacing out and weakening as the reel slows. */
 function stopSound(){
   if(!state.soundOn) return;
   ensureAudio();
   reelSoundMode="decel";
-  drumHit(0,0.09,true);
+  drumHit(0,0.135,true);
 }
 /* Definite lock-in: thud plus a clear ding the instant the drum stops. */
 function lockSound(){
@@ -1965,8 +1972,8 @@ function previewSound(){
     }
   }
   previewTimers.push(setTimeout(function(){ stopSound(); },Math.round((accelT+sustainT)*1000)));
-  previewTimers.push(setTimeout(function(){ heartbeatSound(0,0.05); },Math.round((total-0.95)*1000)));
-  previewTimers.push(setTimeout(function(){ heartbeatSound(0,0.06); },Math.round((total-0.45)*1000)));
+  previewTimers.push(setTimeout(function(){ heartbeatSound(0,0.08); },Math.round((total-0.95)*1000)));
+  previewTimers.push(setTimeout(function(){ heartbeatSound(0,0.096); },Math.round((total-0.45)*1000)));
   previewTimers.push(setTimeout(function(){ lockSound(); fanfare(true,0.18); },Math.round(total*1000)+120));
   previewTimers.push(setTimeout(stopPreview,Math.round(total*1000)+3100));
 }
@@ -2310,7 +2317,7 @@ function spinFrame(now){
       var hbGap=Math.max(430,remaining*270);
       if(now-spin.lastHeartbeatAt>hbGap){
         spin.lastHeartbeatAt=now;
-        heartbeatSound(0,0.05+(3.4-remaining)*0.008);
+        heartbeatSound(0,0.08+(3.4-remaining)*0.012);
       }
     }
     if(su>=1){
