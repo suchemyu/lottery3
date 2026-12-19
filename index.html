@@ -1,11 +1,23 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-theme="classic">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <link rel="icon" href="data:," />
 <title>P-ONE 團隊 體重管理挑戰賽 現金特別獎抽獎</title>
+<script>
+/* Apply the saved theme before first paint (default: classic original). */
+(function(){
+  try{
+    var raw=localStorage.getItem("pone-weight-challenge-lottery-v1");
+    var theme=raw?JSON.parse(raw).theme:null;
+    if(["classic","christmas","star","purple"].indexOf(theme)>=0){
+      document.documentElement.setAttribute("data-theme",theme);
+    }
+  }catch(e){}
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
@@ -602,12 +614,12 @@
   .drum-item .dname{white-space:nowrap}
   .drum-item .dmeta{
     flex:0 0 auto;white-space:nowrap;font-size:.52em;font-weight:900;line-height:1.25;
-    letter-spacing:.03em;color:var(--gold2);
-    padding:.22em .55em;border:2px solid rgba(245,197,66,.55);border-radius:999px;
-    background:rgba(245,197,66,.12);
+    letter-spacing:.03em;color:#ffe9a8;
+    padding:.22em .55em;border:2px solid rgba(255,224,138,.85);border-radius:999px;
+    background:rgba(2,20,12,.62);
   }
   .drum-item.winner .dmeta{
-    color:#ffe9a8;border-color:var(--gold);background:rgba(245,197,66,.24);
+    color:#3a2a05;border-color:#ffe08a;background:linear-gradient(180deg,#ffe9a8,#f5c542);
     box-shadow:0 0 22px rgba(245,197,66,.35);
   }
   .win-banner{font-size:clamp(20px,1.5vw,27px);line-height:1.45;margin-top:12px}
@@ -1154,6 +1166,726 @@
   .title-form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
   .title-form label.f{color:var(--text);font-size:15px}
   @media (max-width:700px){.title-form{grid-template-columns:1fr}}
+
+  /* ---------- Christmas red-and-gold poster theme ----------
+     Deep red gradient stage, gold star/snow sparkle, holly corners,
+     big gold 3D title, white italic subtitle, ivory prize cards with
+     gold ribbon trim, red-gold buttons. Layout/sizing untouched. */
+  html[data-theme="christmas"] {
+    --bg:#4a050a; --panel:rgba(122,13,18,.72); --panel2:rgba(74,5,10,.88);
+    --line:rgba(245,197,66,.5); --line-soft:rgba(255,224,138,.28);
+    --gold:#f5c542; --gold2:#ffe08a; --gold-deep:#b57e1e;
+    --text:#fff7e8; --muted:#f3d9b8; --red:#d9232e;
+    --ivory:#fffaf0; --ink:#5c0a0e; --ink-soft:#8a5a12;
+  }
+  html[data-theme="christmas"] body {
+    background:
+      radial-gradient(1300px 560px at 50% -140px, rgba(255,210,63,.28), transparent 62%),
+      radial-gradient(1000px 760px at 92% 112%, rgba(217,35,46,.35), transparent 62%),
+      radial-gradient(900px 700px at 2% 100%, rgba(20,102,60,.20), transparent 60%),
+      linear-gradient(165deg,#8f1016 0%,#6d0a10 42%,#3d0206 100%);
+    background-attachment:fixed;
+  }
+  /* gold stars + snow dots scattered over the red */
+  html[data-theme="christmas"] body::before {
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
+    background-image:
+      radial-gradient(circle,rgba(255,224,138,.95) 1.6px,transparent 2.4px),
+      radial-gradient(circle,rgba(255,255,255,.9) 1.3px,transparent 2px),
+      radial-gradient(circle,rgba(245,197,66,.8) 2.2px,transparent 3.2px),
+      radial-gradient(circle,rgba(255,255,255,.55) 1px,transparent 1.7px);
+    background-size:190px 170px,140px 150px,320px 290px,96px 110px;
+    background-position:12px 20px,64px 88px,150px 40px,30px 56px;
+  }
+  html[data-theme="christmas"] .wrap {position:relative;z-index:1}
+  html[data-theme="christmas"] .holly-corner {
+    position:fixed;z-index:0;pointer-events:none;
+    width:clamp(76px,8.5vw,128px);
+    filter:drop-shadow(0 8px 16px rgba(0,0,0,.4));
+  }
+  html[data-theme="christmas"] .holly-corner svg {display:block;width:100%;height:auto}
+  html[data-theme="christmas"] .holly-corner.tl {top:-48px;left:-48px;transform:rotate(-16deg)}
+  html[data-theme="christmas"] .holly-corner.tr {top:-48px;right:-48px;transform:scaleX(-1) rotate(-16deg)}
+  html[data-theme="christmas"] .holly-corner.bl {bottom:-52px;left:-48px;transform:scaleY(-1) rotate(-16deg)}
+  html[data-theme="christmas"] .holly-corner.br {bottom:-52px;right:-48px;transform:scale(-1,-1) rotate(-16deg)}
+  @media (max-width:700px){html[data-theme="christmas"] .holly-corner {width:72px;opacity:.85}}
+
+  /* header: poster title treatment */
+  html[data-theme="christmas"] h1 {
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    font-weight:900;font-style:italic;letter-spacing:.02em;padding-right:.22em;
+    background:linear-gradient(180deg,#fffbe8 0%,#ffe9a8 26%,#f5c542 52%,#c8912a 78%,#ffe08a 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 2px 0 rgba(122,74,0,.9)) drop-shadow(0 5px 12px rgba(0,0,0,.5));
+  }
+  html[data-theme="christmas"] .rule {background:linear-gradient(90deg,#ffe08a,#f5c542 40%,rgba(245,197,66,.12) 78%,transparent)}
+  html[data-theme="christmas"] .subtitle {color:#ffffff;font-style:italic;font-weight:900;text-shadow:0 2px 8px rgba(0,0,0,.45)}
+  html[data-theme="christmas"] .subtitle2 {color:var(--gold2);font-style:italic;font-weight:700}
+
+  /* nav pills on red */
+  html[data-theme="christmas"] .pill, html[data-theme="christmas"] .volume-pill {
+    background:rgba(74,5,10,.55);border:1px solid rgba(255,224,138,.55);color:#fff7e8;
+  }
+  html[data-theme="christmas"] .pill:hover {background:rgba(92,10,14,.75)}
+  html[data-theme="christmas"] .pill.active {
+    background:linear-gradient(180deg,#ffe9a8,#f5c542 55%,#d99a26);
+    color:#5c0a0e;border-color:#fff3c4;box-shadow:0 4px 18px rgba(245,197,66,.45);
+  }
+  html[data-theme="christmas"] .volume-pill .vol-val {color:var(--gold2)}
+
+  /* stats: ivory poster cards */
+  html[data-theme="christmas"] .stat {
+    position:relative;overflow:hidden;background:linear-gradient(180deg,#fffdf6,#fff3d6);
+    border:2px solid #d9a441;box-shadow:0 8px 22px rgba(0,0,0,.32);
+  }
+  html[data-theme="christmas"] .stat::before {content:"";position:absolute;top:0;left:0;right:0;height:6px;
+    background:linear-gradient(90deg,#b57e1e,#ffe08a,#b57e1e)}
+  html[data-theme="christmas"] .stat .label {color:var(--ink-soft);font-weight:800}
+  html[data-theme="christmas"] .stat .value {color:#8f1016}
+  html[data-theme="christmas"] .stat .value small {color:var(--ink-soft)}
+  html[data-theme="christmas"] .stat .value.gold {color:#b57e1e;text-shadow:0 1px 0 #fff}
+
+  /* stage / wall / regions panels: deep red, gold double trim */
+  html[data-theme="christmas"] .card, html[data-theme="christmas"] .mini-card, html[data-theme="christmas"] .panel-card {
+    background:linear-gradient(180deg,rgba(143,16,22,.88),rgba(92,10,14,.94));
+    border:2px solid rgba(245,197,66,.65);
+    box-shadow:0 20px 50px rgba(0,0,0,.45),inset 0 0 0 2px rgba(255,224,138,.16),0 0 38px rgba(245,197,66,.10);
+  }
+  html[data-theme="christmas"] .card h2, html[data-theme="christmas"] .mini-card h3, html[data-theme="christmas"] .panel-card h2 {color:#ffffff;font-style:italic;text-shadow:0 2px 8px rgba(0,0,0,.4)}
+  html[data-theme="christmas"] .badge {
+    background:linear-gradient(180deg,#ffe9a8,#f5c542 60%,#d99a26);
+    border:1px solid #fff3c4;color:#5c0a0e;font-weight:900;
+    box-shadow:0 3px 12px rgba(245,197,66,.4);
+  }
+  html[data-theme="christmas"] .stage-badge-won {background:linear-gradient(180deg,#fff3c4,#ffd23f);color:#5c0a0e}
+  html[data-theme="christmas"] .prize-name {color:#ffffff;font-style:italic;text-shadow:0 3px 0 rgba(92,10,14,.85),0 6px 18px rgba(0,0,0,.45)}
+  html[data-theme="christmas"] .prize-amount {color:#ffd23f;text-shadow:0 0 20px rgba(255,210,63,.5),0 2px 0 rgba(122,74,0,.8)}
+  html[data-theme="christmas"] .demo-note, html[data-theme="christmas"] .alert-box {
+    background:rgba(255,250,240,.96);border:2px dashed #d9a441;color:#7a0d12;
+  }
+  html[data-theme="christmas"] .demo-note button {color:#c1121f}
+
+  /* drum: ivory prize-card panel, red names, gold centre window */
+  html[data-theme="christmas"] .drum-box {
+    background:linear-gradient(180deg,#fffdf6 0%,#fff6e0 50%,#ffe9bd 100%);
+    border:2px solid #d9a441;
+    box-shadow:inset 0 0 46px rgba(217,164,65,.35),0 10px 30px rgba(0,0,0,.35);
+  }
+  html[data-theme="christmas"] .drum-hint {color:var(--ink-soft);font-weight:800}
+  html[data-theme="christmas"] .drum-viewport {
+    background:linear-gradient(180deg,rgba(143,16,22,.16),transparent 30%,rgba(255,255,255,.65) 50%,transparent 70%,rgba(143,16,22,.16));
+  }
+  html[data-theme="christmas"] .drum-viewport::before {
+    background:linear-gradient(180deg,rgba(255,243,214,.85) 0%,rgba(255,243,214,.28) 24%,transparent 40%,transparent 60%,rgba(255,243,214,.28) 76%,rgba(255,243,214,.85) 100%);
+  }
+  html[data-theme="christmas"] .drum-item {color:#a3161e}
+  html[data-theme="christmas"] .drum-item.center {color:#5c0a0e;text-shadow:0 2px 0 rgba(255,255,255,.8)}
+  html[data-theme="christmas"] .drum-item.winner {color:#c1121f;text-shadow:0 0 26px rgba(245,197,66,.85),0 2px 0 #fff}
+  html[data-theme="christmas"] .drum-item .dmeta {
+    color:#ffffff;border:2px solid #0b4a2a;background:linear-gradient(180deg,#15803d,#14532d);
+    box-shadow:0 4px 14px rgba(20,102,60,.35);
+  }
+  html[data-theme="christmas"] .drum-item.winner .dmeta {
+    color:#5c0a0e;border-color:#b57e1e;background:linear-gradient(180deg,#ffe9a8,#f5c542);
+    box-shadow:0 0 24px rgba(245,197,66,.7);
+  }
+  html[data-theme="christmas"] .drum-window {
+    border-top:3px solid #c1121f;border-bottom:3px solid #c1121f;
+    background:linear-gradient(180deg,rgba(245,197,66,.22),rgba(245,197,66,.08));
+    box-shadow:inset 0 0 30px rgba(245,197,66,.3);
+  }
+  html[data-theme="christmas"] .drum-window::before {border-left-color:#c1121f}
+  html[data-theme="christmas"] .drum-window::after {border-right-color:#c1121f}
+  html[data-theme="christmas"] .win-banner {color:#ffe9a8;text-shadow:0 2px 10px rgba(0,0,0,.45)}
+  html[data-theme="christmas"] .key-hint {color:#f3d9b8}
+
+  /* draw button: red-gold; extract stage flips to gold */
+  html[data-theme="christmas"] .draw-btn {
+    color:#ffffff;border:2px solid #ffe08a;font-style:italic;
+    background:linear-gradient(180deg,#ff6a55 0%,#d9232e 52%,#a30d18 100%);
+    text-shadow:0 2px 6px rgba(0,0,0,.4);
+    box-shadow:0 10px 32px rgba(217,35,46,.55),0 0 0 3px rgba(245,197,66,.35),inset 0 1px 0 #fff8;
+  }
+  html[data-theme="christmas"] .draw-btn:hover:not(:disabled) {box-shadow:0 14px 40px rgba(217,35,46,.65),0 0 0 3px rgba(245,197,66,.5),inset 0 1px 0 #fff8}
+  html[data-theme="christmas"] .draw-btn.extract {
+    color:#5c0a0e;border-color:#fff3c4;text-shadow:none;
+    background:linear-gradient(180deg,#fff3c4 0%,#ffd23f 52%,#d99a26 100%);
+    box-shadow:0 10px 34px rgba(255,210,63,.6),0 0 0 3px rgba(217,35,46,.45),inset 0 1px 0 #fff;
+  }
+  html[data-theme="christmas"] .draw-btn.extract:hover:not(:disabled) {box-shadow:0 14px 42px rgba(255,210,63,.75),0 0 0 3px rgba(217,35,46,.55),inset 0 1px 0 #fff}
+
+  /* prize tabs: ivory cards with gold ribbon trim */
+  html[data-theme="christmas"] .prize-tab {
+    position:relative;overflow:hidden;padding-top:13px;
+    background:linear-gradient(180deg,#fffdf6,#fff3d6);
+    border:2px solid #d9a441;color:#7a0d12;font-weight:900;
+    box-shadow:0 6px 16px rgba(0,0,0,.3);
+  }
+  html[data-theme="christmas"] .prize-tab::before {content:"";position:absolute;top:0;left:0;right:0;height:7px;
+    background:linear-gradient(90deg,#b57e1e,#ffe08a,#b57e1e)}
+  html[data-theme="christmas"] .prize-tab .amt {color:var(--ink-soft)}
+  html[data-theme="christmas"] .prize-tab .amt .amt-num {color:#b57e1e;text-shadow:0 1px 0 #fff}
+  html[data-theme="christmas"] .prize-tab.current {
+    border-color:#c1121f;background:linear-gradient(180deg,#ffffff,#ffeec2);color:#8f1016;
+    box-shadow:0 0 0 2px rgba(255,224,138,.7),0 8px 22px rgba(0,0,0,.35),0 0 24px rgba(245,197,66,.45);
+  }
+  html[data-theme="christmas"] .prize-tab.current::before {background:linear-gradient(90deg,#a30d18,#ff5c4d,#a30d18)}
+  html[data-theme="christmas"] .prize-tab.current .amt .amt-num, html[data-theme="christmas"] .prize-tab.done .amt .amt-num {color:#c1121f}
+  html[data-theme="christmas"] .prize-tab.done {opacity:.92}
+  html[data-theme="christmas"] .prize-tab .amt-who {color:#14663c}
+
+  /* winners wall: white-and-gold cards */
+  html[data-theme="christmas"] .winner-row {
+    position:relative;overflow:hidden;
+    background:linear-gradient(180deg,#fffdf6,#fff3d6);
+    border:2px solid #d9a441;box-shadow:0 6px 16px rgba(0,0,0,.28);
+  }
+  html[data-theme="christmas"] .winner-row::before {content:"";position:absolute;top:0;left:0;right:0;height:5px;
+    background:linear-gradient(90deg,#b57e1e,#ffe08a,#b57e1e)}
+  html[data-theme="christmas"] .winner-row .pname {color:#7a0d12}
+  html[data-theme="christmas"] .winner-row .pamt {color:var(--ink-soft)}
+  html[data-theme="christmas"] .winner-row .pamt .amt-num {color:#b57e1e;text-shadow:0 1px 0 #fff}
+  html[data-theme="christmas"] .winner-row .who .wname {color:#8f1016}
+  html[data-theme="christmas"] .winner-row .who .wregion {color:#14663c}
+  html[data-theme="christmas"] .winner-row .pending {color:#b08a5a}
+  html[data-theme="christmas"] .winner-row.filled {
+    border-color:#c1121f;background:linear-gradient(180deg,#ffffff,#ffeec2);
+    box-shadow:0 0 0 2px rgba(255,224,138,.65),0 8px 22px rgba(0,0,0,.32),inset 0 0 22px rgba(245,197,66,.25);
+  }
+  html[data-theme="christmas"] .winner-row.filled::before {background:linear-gradient(90deg,#a30d18,#ff5c4d,#a30d18)}
+  html[data-theme="christmas"] .winner-row.filled .pamt {color:var(--ink-soft)}
+  html[data-theme="christmas"] .winner-row.filled .pamt .amt-num {color:#c1121f;text-shadow:0 1px 0 #fff}
+
+  /* generic buttons */
+  html[data-theme="christmas"] .btn {
+    background:linear-gradient(180deg,#fffdf6,#ffeec2);border:2px solid #d9a441;color:#7a0d12;
+    box-shadow:0 5px 14px rgba(0,0,0,.28);
+  }
+  html[data-theme="christmas"] .btn:hover {background:linear-gradient(180deg,#ffffff,#fff3d6)}
+  html[data-theme="christmas"] .btn.primary, html[data-theme="christmas"] .btn.green {
+    background:linear-gradient(180deg,#25b56a,#14663c);border-color:#ffe08a;color:#ffffff;
+  }
+  html[data-theme="christmas"] .btn.danger, html[data-theme="christmas"] .btn.red-solid {
+    background:linear-gradient(180deg,#ff5c4d,#c1121f);border-color:#ffe08a;color:#ffffff;
+  }
+  html[data-theme="christmas"] .btn.gold {background:linear-gradient(180deg,#ffe9a8,#f5c542);border-color:#fff3c4;color:#5c0a0e}
+  html[data-theme="christmas"] .btn.dark {background:linear-gradient(180deg,#7a0d12,#4a050a);border-color:#d9a441;color:#ffe9a8}
+
+  /* region stats: ivory cells */
+  html[data-theme="christmas"] .region-cell {
+    background:linear-gradient(180deg,#fffdf6,#fff3d6);
+    border:2px solid #d9a441;box-shadow:0 6px 16px rgba(0,0,0,.28);
+  }
+  html[data-theme="christmas"] .region-cell .rname {color:var(--ink-soft);font-weight:900}
+  html[data-theme="christmas"] .region-cell .rcount {color:#8f1016}
+  html[data-theme="christmas"] .region-cell .rcount small {color:var(--ink-soft)}
+  html[data-theme="christmas"] .region-cell .rstatus {color:#14663c}
+  html[data-theme="christmas"] .region-cell .rstatus.won {color:#b57e1e}
+  html[data-theme="christmas"] .region-cell .rstatus.empty {color:#b08a5a}
+
+  /* management / settings on red */
+  html[data-theme="christmas"] .panel-card .desc, html[data-theme="christmas"] .hint, html[data-theme="christmas"] .format-note {color:#f3d9b8}
+  html[data-theme="christmas"] .format-note b {color:#ffe08a}
+  html[data-theme="christmas"] .subhead {color:#ffe08a}
+  html[data-theme="christmas"] label.f {color:#ffe9a8}
+  html[data-theme="christmas"] .form-grid label.f, html[data-theme="christmas"] .title-form label.f {color:#fff7e8}
+  html[data-theme="christmas"] .req {color:#ffb3ab}
+  html[data-theme="christmas"] input[type=text], html[data-theme="christmas"] input[type=number], html[data-theme="christmas"] select, html[data-theme="christmas"] textarea {
+    background:#fffaf0;border:2px solid #d9a441;color:#5c0a0e;
+  }
+  html[data-theme="christmas"] input:focus, html[data-theme="christmas"] select:focus, html[data-theme="christmas"] textarea:focus {border-color:#ffd23f;box-shadow:0 0 0 3px rgba(245,197,66,.4)}
+  html[data-theme="christmas"] .ptable-wrap {border:2px solid rgba(245,197,66,.55);background:rgba(74,5,10,.55)}
+  html[data-theme="christmas"] .ptable th {
+    background:linear-gradient(180deg,#ffe9a8,#f5c542);color:#5c0a0e;
+  }
+  html[data-theme="christmas"] .ptable td {color:#fff7e8;border-bottom:1px solid rgba(255,224,138,.16)}
+  html[data-theme="christmas"] .ptable .muted-cell {color:#f3d9b8}
+  html[data-theme="christmas"] .status-pill.ok {color:#7be8ab;border-color:rgba(123,232,171,.6);background:rgba(20,102,60,.4)}
+  html[data-theme="christmas"] .status-pill.won {color:#5c0a0e;border-color:#ffe08a;background:linear-gradient(180deg,#ffe9a8,#f5c542)}
+  html[data-theme="christmas"] .icon-btn {background:linear-gradient(180deg,#fffdf6,#ffeec2);border:1.5px solid #d9a441;color:#7a0d12}
+  html[data-theme="christmas"] .icon-btn:hover {background:#ffffff}
+  html[data-theme="christmas"] .icon-btn.del:hover {background:rgba(217,35,46,.85);border-color:#ffb3ab;color:#fff}
+  html[data-theme="christmas"] .icon-btn.del-solid {background:linear-gradient(180deg,#ff5c4d,#c1121f);border-color:#ffb3ab;color:#fff}
+  html[data-theme="christmas"] .empty-state {color:#f3d9b8}
+  html[data-theme="christmas"] .prize-card {background:linear-gradient(180deg,#fffdf6,#fff3d6);border:2px solid #d9a441}
+  html[data-theme="christmas"] .prize-card-top .ord {color:#c1121f}
+  html[data-theme="christmas"] .prize-card label.f {color:var(--ink-soft)}
+  html[data-theme="christmas"] .total-line {color:#ffd23f}
+  html[data-theme="christmas"] .region-chip {background:rgba(255,248,230,.12);border:1.5px solid rgba(255,224,138,.5);color:#fff7e8}
+  html[data-theme="christmas"] .region-chip .cnt {color:#f3d9b8}
+  html[data-theme="christmas"] .danger-zone {border-color:rgba(255,179,171,.55)}
+  html[data-theme="christmas"] .danger-zone .subhead {color:#ffb3ab}
+  html[data-theme="christmas"] .backup-row {border-top-color:rgba(255,224,138,.22)}
+
+  /* modal / toast / footer */
+  html[data-theme="christmas"] .modal-mask {background:rgba(40,2,5,.74)}
+  html[data-theme="christmas"] .modal {
+    background:linear-gradient(180deg,#8f1016,#5c0a0e);
+    border:2px solid rgba(245,197,66,.7);
+    box-shadow:0 24px 60px rgba(0,0,0,.55),inset 0 0 0 2px rgba(255,224,138,.16);
+  }
+  html[data-theme="christmas"] .modal p {color:#f3d9b8}
+  html[data-theme="christmas"] .toast {background:#fffaf0;border:2px solid #d9a441;color:#7a0d12}
+  html[data-theme="christmas"] footer {color:#eec9ae}
+
+  /* ---------- theme switching ----------
+     classic (default, original deep-green/gold) is the base stylesheet
+     above; christmas is scoped to html[data-theme="christmas"]; star and
+     purple share the poster-card structure below via --t-* variables.
+     Only colours/decoration change — layout and sizes are untouched. */
+  .holly-corner{display:none}
+  html[data-theme="christmas"] .holly-corner{display:block}
+  html[data-theme="christmas"] #factoryResetBtn{border-color:#c1121f;color:#c1121f}
+  #factoryResetBtn{border-color:rgba(255,139,150,.65);color:#ff8b96}
+
+  /* theme picker cards (settings) */
+  .theme-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+  .theme-card{
+    position:relative;text-align:left;padding:14px;border-radius:18px;
+    border:2px solid var(--line-soft);background:rgba(255,255,255,.05);color:var(--text);
+    transition:border-color .15s,box-shadow .15s,transform .1s;
+  }
+  .theme-card:hover{border-color:var(--gold)}
+  .theme-card:active{transform:scale(.98)}
+  .theme-card.selected{border-color:var(--gold);box-shadow:0 0 0 2px rgba(245,197,66,.45),0 10px 26px rgba(0,0,0,.35)}
+  .theme-swatch{display:block;height:66px;border-radius:12px;margin-bottom:12px;border:1px solid rgba(255,255,255,.25)}
+  .sw-classic{background:
+    radial-gradient(circle,rgba(255,224,138,.9) 1.6px,transparent 2.4px),
+    linear-gradient(150deg,#0a4a30,#05231a 60%,#03170f);
+    background-size:52px 44px,100% 100%}
+  .sw-christmas{background:
+    radial-gradient(circle,rgba(255,224,138,.95) 1.6px,transparent 2.4px),
+    radial-gradient(circle,rgba(255,255,255,.9) 1.2px,transparent 1.9px),
+    linear-gradient(150deg,#a30d18,#6d0a10 55%,#3d0206);
+    background-size:46px 40px,34px 38px,100% 100%}
+  .sw-star{background:
+    radial-gradient(circle,rgba(255,224,138,.95) 1.7px,transparent 2.5px),
+    radial-gradient(circle,rgba(255,255,255,.95) 1.2px,transparent 1.9px),
+    linear-gradient(150deg,#123a7d,#071f4d 55%,#020d26);
+    background-size:44px 38px,30px 34px,100% 100%}
+  .sw-purple{background:
+    radial-gradient(circle,rgba(246,215,200,.95) 1.6px,transparent 2.4px),
+    radial-gradient(circle,rgba(232,121,249,.8) 1.2px,transparent 1.9px),
+    linear-gradient(150deg,#5b21b6,#3b115e 55%,#1d0733);
+    background-size:46px 40px,32px 36px,100% 100%}
+  .theme-name{display:block;font-size:19px;font-weight:900;line-height:1.35}
+  .theme-desc{display:block;color:var(--muted);font-size:14px;font-weight:700;line-height:1.55;margin-top:3px}
+  .theme-check{
+    position:absolute;top:22px;right:22px;padding:4px 12px;border-radius:999px;
+    background:linear-gradient(180deg,#ffe9a8,#f5c542);color:#3a2a05;
+    font-size:13px;font-weight:900;opacity:0;transform:scale(.85);transition:opacity .15s,transform .15s;
+  }
+  .theme-card.selected .theme-check{opacity:1;transform:scale(1)}
+
+  /* star (星空藍金) palette */
+  html[data-theme="star"]{
+    --bg:#04122e; --panel:rgba(13,42,94,.72); --panel2:rgba(6,24,58,.88);
+    --line:rgba(245,197,66,.5); --line-soft:rgba(147,197,253,.38);
+    --gold:#f5c542; --gold2:#ffe08a; --gold-deep:#b57e1e;
+    --text:#eef6ff; --muted:#bcd6f7; --red:#e11d48;
+    --t-bg:radial-gradient(1300px 560px at 50% -140px,rgba(245,197,66,.24),transparent 62%),
+      radial-gradient(1000px 760px at 92% 112%,rgba(56,189,248,.28),transparent 62%),
+      radial-gradient(900px 700px at 2% 100%,rgba(59,130,246,.22),transparent 60%),
+      linear-gradient(165deg,#123a7d 0%,#0a2a5e 42%,#020d26 100%);
+    --t-spark1:rgba(255,224,138,.95); --t-spark2:rgba(255,255,255,.95);
+    --t-spark3:rgba(125,211,252,.85); --t-spark4:rgba(255,255,255,.55);
+    --t-panel1:rgba(18,58,125,.88); --t-panel2:rgba(7,31,77,.94);
+    --t-pill-bg:rgba(6,24,58,.55); --t-pill-bg-hover:rgba(10,42,94,.78);
+    --t-card1:#ffffff; --t-card2:#dbeafe; --t-card-border:#7db3f0;
+    --t-trim1:#b57e1e; --t-trim2:#ffe08a;
+    --t-ink:#0b2a5b; --t-ink-soft:#3d6396; --t-strong:#0a3d91;
+    --t-amt:#a86e0a; --t-amt-strong:#0a3d91; --t-pending:#7d9cc4;
+    --t-accent1:#ffe9a8; --t-accent2:#f5c542; --t-accent3:#d99a26; --t-accent-ink:#3a2a05;
+    --t-draw1:#fff3c4; --t-draw2:#ffd23f; --t-draw3:#d99a26; --t-draw-ink:#3a2a05;
+    --t-extract1:#7dd3fc; --t-extract2:#0284c7; --t-extract3:#075985; --t-extract-ink:#ffffff;
+    --t-drum1:#ffffff; --t-drum2:#eaf3ff; --t-drum3:#cfe4ff;
+    --t-drum-item:#1d4e9e; --t-drum-center:#0b2a5b; --t-drum-winner:#92400e;
+    --t-window:#d99a26;
+    --t-meta1:#0284c7; --t-meta2:#075985; --t-meta-border:#075985;
+    --t-ok:#047857; --t-ok-soft:#6ee7b7;
+    --t-danger1:#fb7185; --t-danger2:#be123c;
+    --t-input-bg:#f4f8ff; --t-modal-mask:rgba(2,10,30,.74);
+    --t-footer:#a8c8f0;
+  }
+  /* purple (紫金晚宴) palette */
+  html[data-theme="purple"]{
+    --bg:#1d0733; --panel:rgba(62,22,94,.72); --panel2:rgba(38,10,64,.88);
+    --line:rgba(232,180,160,.55); --line-soft:rgba(216,180,254,.38);
+    --gold:#e8b4a0; --gold2:#f6d7c8; --gold-deep:#c47b5a;
+    --text:#fdf4ff; --muted:#e3c8f2; --red:#d9232e;
+    --t-bg:radial-gradient(1300px 560px at 50% -140px,rgba(232,180,160,.26),transparent 62%),
+      radial-gradient(1000px 760px at 92% 112%,rgba(217,70,239,.24),transparent 62%),
+      radial-gradient(900px 700px at 2% 100%,rgba(124,58,237,.28),transparent 60%),
+      linear-gradient(165deg,#4c1d95 0%,#3b115e 42%,#160426 100%);
+    --t-spark1:rgba(246,215,200,.95); --t-spark2:rgba(255,255,255,.9);
+    --t-spark3:rgba(232,121,249,.8); --t-spark4:rgba(255,255,255,.5);
+    --t-panel1:rgba(76,29,149,.86); --t-panel2:rgba(46,13,82,.94);
+    --t-pill-bg:rgba(38,10,64,.55); --t-pill-bg-hover:rgba(62,22,94,.78);
+    --t-card1:#fffafd; --t-card2:#f3e8ff; --t-card-border:#c99ae8;
+    --t-trim1:#c47b5a; --t-trim2:#f6d7c8;
+    --t-ink:#43124d; --t-ink-soft:#7c4a8a; --t-strong:#6d1a7a;
+    --t-amt:#9a4a2f; --t-amt-strong:#7e22ce; --t-pending:#b48ac4;
+    --t-accent1:#fbe3d5; --t-accent2:#e8b4a0; --t-accent3:#c47b5a; --t-accent-ink:#43124d;
+    --t-draw1:#fbe3d5; --t-draw2:#e8b4a0; --t-draw3:#c47b5a; --t-draw-ink:#43124d;
+    --t-extract1:#e879f9; --t-extract2:#a21caf; --t-extract3:#701a75; --t-extract-ink:#ffffff;
+    --t-drum1:#fffafd; --t-drum2:#faf0ff; --t-drum3:#ecd9ff;
+    --t-drum-item:#7c3aed; --t-drum-center:#43124d; --t-drum-winner:#a21caf;
+    --t-window:#c47b5a;
+    --t-meta1:#9333ea; --t-meta2:#6b21a8; --t-meta-border:#6b21a8;
+    --t-ok:#047857; --t-ok-soft:#6ee7b7;
+    --t-danger1:#fb7185; --t-danger2:#be123c;
+    --t-input-bg:#fdf7ff; --t-modal-mask:rgba(20,4,36,.74);
+    --t-footer:#d8b8ea;
+  }
+
+  /* shared star/purple structure (same card layout as christmas) */
+  :is(html[data-theme="star"],html[data-theme="purple"]) body{background:var(--t-bg);background-attachment:fixed}
+  :is(html[data-theme="star"],html[data-theme="purple"]) body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55;
+    background-image:
+      radial-gradient(circle,var(--t-spark1) 1.6px,transparent 2.4px),
+      radial-gradient(circle,var(--t-spark2) 1.3px,transparent 2px),
+      radial-gradient(circle,var(--t-spark3) 2.1px,transparent 3.1px),
+      radial-gradient(circle,var(--t-spark4) 1px,transparent 1.7px);
+    background-size:190px 170px,140px 150px,320px 290px,96px 110px;
+    background-position:12px 20px,64px 88px,150px 40px,30px 56px;
+  }
+  :is(html[data-theme="star"],html[data-theme="purple"]) .wrap{position:relative;z-index:1}
+  :is(html[data-theme="star"],html[data-theme="purple"]) h1{
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    font-weight:900;font-style:italic;letter-spacing:.02em;padding-right:.22em;
+    background:linear-gradient(180deg,#ffffff 0%,var(--t-accent1) 30%,var(--t-accent2) 55%,var(--t-accent3) 80%,var(--t-accent1) 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 2px 0 rgba(0,0,0,.55)) drop-shadow(0 5px 12px rgba(0,0,0,.5));
+  }
+  :is(html[data-theme="star"],html[data-theme="purple"]) .rule{background:linear-gradient(90deg,var(--t-accent1),var(--t-accent2) 40%,transparent 82%)}
+  :is(html[data-theme="star"],html[data-theme="purple"]) .subtitle{color:#ffffff;font-style:italic;font-weight:900;text-shadow:0 2px 8px rgba(0,0,0,.45)}
+  :is(html[data-theme="star"],html[data-theme="purple"]) .subtitle2{color:var(--gold2);font-style:italic;font-weight:700}
+  :is(html[data-theme="star"],html[data-theme="purple"]) .pill,
+  :is(html[data-theme="star"],html[data-theme="purple"]) .volume-pill{
+    background:var(--t-pill-bg);border:1px solid var(--line-soft);color:var(--text);
+  }
+  :is(html[data-theme="star"],html[data-theme="purple"]) .pill:hover{background:var(--t-pill-bg-hover)}
+  :is(html[data-theme="star"],html[data-theme="purple"]) .pill.active{
+    background:linear-gradient(180deg,var(--t-accent1),var(--t-accent2) 55%,var(--t-accent3));
+    color:var(--t-accent-ink);border-color:var(--t-accent1);box-shadow:0 4px 18px rgba(0,0,0,.4);
+  }
+  :is(html[data-theme="star"],html[data-theme="purple"]) .volume-pill .vol-val{color:var(--gold2)}
+  :is(html[data-theme="star"],html[data-theme="purple"]) .stat{
+    position:relative;overflow:hidden;background:linear-gradient(180deg,var(--t-card1),var(--t-card2));
+    border:2px solid var(--t-card-border);box-shadow:0 8px 22px rgba(0,0,0,.32);
+  }
+  :is(html[data-theme="star"],html[data-theme="purple"]) .stat::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:6px;
+    background:linear-gradient(90deg,var(--t-trim1),var(--t-trim2),var(--t-trim1));
+  }
+  :is(html[data-theme="star"],html[data-theme="purple"]) .stat .label{color:var(--t-ink-soft);font-weight:800}
+  :is(html[data-theme="star"],html[data-theme="purple"]) .stat .value{color:var(--t-strong)}
+  :is(html[data-theme="star"],html[data-theme="purple"]) .stat .value small{color:var(--t-ink-soft)}
+  :is(html[data-theme="star"],html[data-theme="purple"]) .stat .value.gold{color:var(--t-amt);text-shadow:0 1px 0 #fff}
+  :is(html[data-theme="star"],html[data-theme="purple"]) .card,
+  :is(html[data-theme="star"],html[data-theme="purple"]) .mini-card,
+  :is(html[data-theme="star"],html[data-theme="purple"]) .panel-card{
+    background:linear-gradient(180deg,var(--t-panel1),var(--t-panel2));
+    border:2px solid var(--line);
+    box-shadow:0 20px 50px rgba(0,0,0,.45),inset 0 0 0 2px rgba(255,255,255,.08);
+  }
+  :is(html[data-theme="star"],html[data-theme="purple"]) .card h2,
+  :is(html[data-theme="star"],html[data-theme="purple"]) .mini-card h3,
+  :is(html[data-theme="star"],html[data-theme="purple"]) .panel-card h2{
+    color:#ffffff;font-style:italic;text-shadow:0 2px 8px rgba(0,0,0,.4);
+  }
+  :is(html[data-theme="star"],html[data-theme="purple"]) .badge{
+    background:linear-gradient(180deg,var(--t-accent1),var(--t-accent2) 60%,var(--t-accent3));
+    border:1px solid var(--t-accent1);color:var(--t-accent-ink);font-weight:900;
+    box-shadow:0 3px 12px rgba(0,0,0,.35);
+  }
+  :is(html[data-theme="star"],html[data-theme="purple"]) .prize-name{
+    color:#ffffff;font-style:italic;text-shadow:0 3px 0 rgba(0,0,0,.5),0 6px 18px rgba(0,0,0,.45);
+  }
+  :is(html[data-theme="star"],html[data-theme="purple"]) .prize-amount{
+    color:var(--t-accent2);text-shadow:0 0 20px rgba(0,0,0,.35),0 2px 0 rgba(0,0,0,.45);
+  }
+  :is(html[data-theme="star"],html[data-theme="purple"]) .demo-note,
+  :is(html[data-theme="star"],html[data-theme="purple"]) .alert-box{
+    background:var(--t-card1);border:2px dashed var(--t-card-border);color:var(--t-ink);
+  }
+  :is(html[data-theme="star"],html[data-theme="purple"]) .demo-note button{color:var(--t-strong)}
+  :is(html[data-theme="star"],html[data-theme="purple"]) .drum-box{
+    background:linear-gradient(180deg,var(--t-drum1) 0%,var(--t-drum2) 50%,var(--t-drum3) 100%);
+    border:2px solid var(--t-card-border);
+    box-shadow:inset 0 0 46px rgba(0,0,0,.10),0 10px 30px rgba(0,0,0,.35);
+  }
+  :is(html[data-theme="star"],html[data-theme="purple"]) .drum-hint{color:var(--t-ink-soft);font-weight:800}
+  :is(html[data-theme="star"],html[data-theme="purple"]) .drum-viewport{
+    background:linear-gradient(180deg,rgba(0,0,0,.10),transparent 30%,rgba(255,255,255,.65) 50%,transparent 70%,rgba(0,0,0,.10));
+  }
+  :is(html[data-theme="star"],html[data-theme="purple"]) .drum-viewport::before{
+    background:linear-gradient(180deg,rgba(255,255,255,.8) 0%,rgba(255,255,255,.25) 24%,transparent 40%,transparent 60%,rgba(255,255,255,.25) 76%,rgba(255,255,255,.8) 100%);
+  }
+  :is(html[data-theme="star"],html[data-theme="purple"]) .drum-item{color:var(--t-drum-item)}
+  :is(html[data-theme="star"],html[data-theme="purple"]) .drum-item.center{color:var(--t-drum-center);text-shadow:0 2px 0 rgba(255,255,255,.8)}
+  :is(html[data-theme="star"],html[data-theme="purple"]) .drum-item.winner{color:var(--t-drum-winner);text-shadow:0 0 26px rgba(255,255,255,.9),0 2px 0 #fff}
+  :is(html[data-theme="star"],html[data-theme="purple"]) .drum-item .dmeta{
+    color:#ffffff;border:2px solid var(--t-meta-border);
+    background:linear-gradient(180deg,var(--t-meta1),var(--t-meta2));
+    box-shadow:0 4px 14px rgba(0,0,0,.3);
+  }
+  :is(html[data-theme="star"],html[data-theme="purple"]) .drum-item.winner .dmeta{
+    color:var(--t-accent-ink);border-color:var(--t-accent3);
+    background:linear-gradient(180deg,var(--t-accent1),var(--t-accent2));
+    box-shadow:0 0 24px rgba(0,0,0,.3);
+  }
+  :is(html[data-theme="star"],html[data-theme="purple"]) .drum-window{
+    border-top:3px solid var(--t-window);border-bottom:3px solid var(--t-window);
+    background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,.10));
+    box-shadow:inset 0 0 30px rgba(255,255,255,.45);
+  }
+  :is(html[data-theme="star"],html[data-theme="purple"]) .drum-window::before{border-left-color:var(--t-window)}
+  :is(html[data-theme="star"],html[data-theme="purple"]) .drum-window::after{border-right-color:var(--t-window)}
+  :is(html[data-theme="star"],html[data-theme="purple"]) .win-banner{color:var(--gold2);text-shadow:0 2px 10px rgba(0,0,0,.45)}
+  :is(html[data-theme="star"],html[data-theme="purple"]) .key-hint{color:var(--muted)}
+  :is(html[data-theme="star"],html[data-theme="purple"]) .draw-btn{
+    color:var(--t-draw-ink);border:2px solid var(--t-accent1);font-style:italic;
+    background:linear-gradient(180deg,var(--t-draw1) 0%,var(--t-draw2) 52%,var(--t-draw3) 100%);
+    box-shadow:0 10px 32px rgba(0,0,0,.45),inset 0 1px 0 #fff;
+  }
+  :is(html[data-theme="star"],html[data-theme="purple"]) .draw-btn:hover:not(:disabled){box-shadow:0 14px 40px rgba(0,0,0,.55),inset 0 1px 0 #fff}
+  :is(html[data-theme="star"],html[data-theme="purple"]) .draw-btn.extract{
+    color:var(--t-extract-ink);border-color:rgba(255,255,255,.85);
+    background:linear-gradient(180deg,var(--t-extract1) 0%,var(--t-extract2) 52%,var(--t-extract3) 100%);
+    box-shadow:0 10px 34px rgba(0,0,0,.5),inset 0 1px 0 #fff8;
+  }
+  :is(html[data-theme="star"],html[data-theme="purple"]) .prize-tab{
+    position:relative;overflow:hidden;padding-top:13px;
+    background:linear-gradient(180deg,var(--t-card1),var(--t-card2));
+    border:2px solid var(--t-card-border);color:var(--t-ink);font-weight:900;
+    box-shadow:0 6px 16px rgba(0,0,0,.3);
+  }
+  :is(html[data-theme="star"],html[data-theme="purple"]) .prize-tab::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:7px;
+    background:linear-gradient(90deg,var(--t-trim1),var(--t-trim2),var(--t-trim1));
+  }
+  :is(html[data-theme="star"],html[data-theme="purple"]) .prize-tab .amt{color:var(--t-ink-soft)}
+  :is(html[data-theme="star"],html[data-theme="purple"]) .prize-tab .amt .amt-num{color:var(--t-amt);text-shadow:0 1px 0 #fff}
+  :is(html[data-theme="star"],html[data-theme="purple"]) .prize-tab.current{
+    border-color:var(--t-window);background:linear-gradient(180deg,#ffffff,var(--t-card2));color:var(--t-strong);
+    box-shadow:0 0 0 2px rgba(255,255,255,.55),0 8px 22px rgba(0,0,0,.35);
+  }
+  :is(html[data-theme="star"],html[data-theme="purple"]) .prize-tab.current .amt .amt-num,
+  :is(html[data-theme="star"],html[data-theme="purple"]) .prize-tab.done .amt .amt-num{color:var(--t-amt-strong)}
+  :is(html[data-theme="star"],html[data-theme="purple"]) .prize-tab.done{opacity:.92}
+  :is(html[data-theme="star"],html[data-theme="purple"]) .prize-tab .amt-who{color:var(--t-ok)}
+  :is(html[data-theme="star"],html[data-theme="purple"]) .winner-row{
+    position:relative;overflow:hidden;
+    background:linear-gradient(180deg,var(--t-card1),var(--t-card2));
+    border:2px solid var(--t-card-border);box-shadow:0 6px 16px rgba(0,0,0,.28);
+  }
+  :is(html[data-theme="star"],html[data-theme="purple"]) .winner-row::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:5px;
+    background:linear-gradient(90deg,var(--t-trim1),var(--t-trim2),var(--t-trim1));
+  }
+  :is(html[data-theme="star"],html[data-theme="purple"]) .winner-row .pname{color:var(--t-ink)}
+  :is(html[data-theme="star"],html[data-theme="purple"]) .winner-row .pamt{color:var(--t-ink-soft)}
+  :is(html[data-theme="star"],html[data-theme="purple"]) .winner-row .pamt .amt-num{color:var(--t-amt);text-shadow:0 1px 0 #fff}
+  :is(html[data-theme="star"],html[data-theme="purple"]) .winner-row .who .wname{color:var(--t-strong)}
+  :is(html[data-theme="star"],html[data-theme="purple"]) .winner-row .who .wregion{color:var(--t-ok)}
+  :is(html[data-theme="star"],html[data-theme="purple"]) .winner-row .pending{color:var(--t-pending)}
+  :is(html[data-theme="star"],html[data-theme="purple"]) .winner-row.filled{
+    border-color:var(--t-window);background:linear-gradient(180deg,#ffffff,var(--t-card2));
+    box-shadow:0 0 0 2px rgba(255,255,255,.5),0 8px 22px rgba(0,0,0,.32);
+  }
+  :is(html[data-theme="star"],html[data-theme="purple"]) .winner-row.filled .pamt{color:var(--t-ink-soft)}
+  :is(html[data-theme="star"],html[data-theme="purple"]) .winner-row.filled .pamt .amt-num{color:var(--t-amt-strong);text-shadow:0 1px 0 #fff}
+  :is(html[data-theme="star"],html[data-theme="purple"]) .btn{
+    background:linear-gradient(180deg,var(--t-card1),var(--t-card2));
+    border:2px solid var(--t-card-border);color:var(--t-ink);
+    box-shadow:0 5px 14px rgba(0,0,0,.28);
+  }
+  :is(html[data-theme="star"],html[data-theme="purple"]) .btn:hover{background:linear-gradient(180deg,#ffffff,var(--t-card2))}
+  :is(html[data-theme="star"],html[data-theme="purple"]) .btn.primary,
+  :is(html[data-theme="star"],html[data-theme="purple"]) .btn.green{
+    background:linear-gradient(180deg,#25b56a,#14663c);border-color:rgba(255,255,255,.7);color:#ffffff;
+  }
+  :is(html[data-theme="star"],html[data-theme="purple"]) .btn.danger,
+  :is(html[data-theme="star"],html[data-theme="purple"]) .btn.red-solid{
+    background:linear-gradient(180deg,var(--t-danger1),var(--t-danger2));
+    border-color:rgba(255,255,255,.7);color:#ffffff;
+  }
+  :is(html[data-theme="star"],html[data-theme="purple"]) .btn.gold{
+    background:linear-gradient(180deg,var(--t-accent1),var(--t-accent2));
+    border-color:var(--t-accent1);color:var(--t-accent-ink);
+  }
+  :is(html[data-theme="star"],html[data-theme="purple"]) .btn.dark{
+    background:linear-gradient(180deg,var(--t-panel1),var(--t-panel2));
+    border-color:var(--line-soft);color:var(--gold2);
+  }
+  :is(html[data-theme="star"],html[data-theme="purple"]) .region-cell{
+    background:linear-gradient(180deg,var(--t-card1),var(--t-card2));
+    border:2px solid var(--t-card-border);box-shadow:0 6px 16px rgba(0,0,0,.28);
+  }
+  :is(html[data-theme="star"],html[data-theme="purple"]) .region-cell .rname{color:var(--t-ink-soft);font-weight:900}
+  :is(html[data-theme="star"],html[data-theme="purple"]) .region-cell .rcount{color:var(--t-strong)}
+  :is(html[data-theme="star"],html[data-theme="purple"]) .region-cell .rcount small{color:var(--t-ink-soft)}
+  :is(html[data-theme="star"],html[data-theme="purple"]) .region-cell .rstatus{color:var(--t-ok)}
+  :is(html[data-theme="star"],html[data-theme="purple"]) .region-cell .rstatus.won{color:var(--t-amt)}
+  :is(html[data-theme="star"],html[data-theme="purple"]) .region-cell .rstatus.empty{color:var(--t-pending)}
+  :is(html[data-theme="star"],html[data-theme="purple"]) .panel-card .desc,
+  :is(html[data-theme="star"],html[data-theme="purple"]) .hint,
+  :is(html[data-theme="star"],html[data-theme="purple"]) .format-note{color:var(--muted)}
+  :is(html[data-theme="star"],html[data-theme="purple"]) .format-note b{color:var(--gold2)}
+  :is(html[data-theme="star"],html[data-theme="purple"]) .subhead{color:var(--gold2)}
+  :is(html[data-theme="star"],html[data-theme="purple"]) label.f{color:var(--gold2)}
+  :is(html[data-theme="star"],html[data-theme="purple"]) .form-grid label.f,
+  :is(html[data-theme="star"],html[data-theme="purple"]) .title-form label.f{color:var(--text)}
+  :is(html[data-theme="star"],html[data-theme="purple"]) .req{color:#fda4af}
+  :is(html[data-theme="star"],html[data-theme="purple"]) input[type=text],
+  :is(html[data-theme="star"],html[data-theme="purple"]) input[type=number],
+  :is(html[data-theme="star"],html[data-theme="purple"]) select,
+  :is(html[data-theme="star"],html[data-theme="purple"]) textarea{
+    background:var(--t-input-bg);border:2px solid var(--t-card-border);color:var(--t-ink);
+  }
+  :is(html[data-theme="star"],html[data-theme="purple"]) input:focus,
+  :is(html[data-theme="star"],html[data-theme="purple"]) select:focus,
+  :is(html[data-theme="star"],html[data-theme="purple"]) textarea:focus{
+    border-color:var(--t-accent2);box-shadow:0 0 0 3px rgba(255,255,255,.25);
+  }
+  :is(html[data-theme="star"],html[data-theme="purple"]) .ptable-wrap{
+    border:2px solid var(--line-soft);background:var(--t-pill-bg);
+  }
+  :is(html[data-theme="star"],html[data-theme="purple"]) .ptable th{
+    background:linear-gradient(180deg,var(--t-accent1),var(--t-accent2));color:var(--t-accent-ink);
+  }
+  :is(html[data-theme="star"],html[data-theme="purple"]) .ptable td{
+    color:var(--text);border-bottom:1px solid var(--line-soft);
+  }
+  :is(html[data-theme="star"],html[data-theme="purple"]) .ptable .muted-cell{color:var(--muted)}
+  :is(html[data-theme="star"],html[data-theme="purple"]) .status-pill.ok{
+    color:var(--t-ok-soft);border-color:rgba(110,231,183,.6);background:rgba(20,102,60,.4);
+  }
+  :is(html[data-theme="star"],html[data-theme="purple"]) .status-pill.won{
+    color:var(--t-accent-ink);border-color:var(--t-accent1);
+    background:linear-gradient(180deg,var(--t-accent1),var(--t-accent2));
+  }
+  :is(html[data-theme="star"],html[data-theme="purple"]) .icon-btn{
+    background:linear-gradient(180deg,var(--t-card1),var(--t-card2));
+    border:1.5px solid var(--t-card-border);color:var(--t-ink);
+  }
+  :is(html[data-theme="star"],html[data-theme="purple"]) .icon-btn:hover{background:#ffffff}
+  :is(html[data-theme="star"],html[data-theme="purple"]) .icon-btn.del:hover{
+    background:rgba(190,18,60,.9);border-color:#fda4af;color:#fff;
+  }
+  :is(html[data-theme="star"],html[data-theme="purple"]) .icon-btn.del-solid{
+    background:linear-gradient(180deg,var(--t-danger1),var(--t-danger2));
+    border-color:#fda4af;color:#fff;
+  }
+  :is(html[data-theme="star"],html[data-theme="purple"]) .empty-state{color:var(--muted)}
+  :is(html[data-theme="star"],html[data-theme="purple"]) .prize-card{
+    background:linear-gradient(180deg,var(--t-card1),var(--t-card2));
+    border:2px solid var(--t-card-border);
+  }
+  :is(html[data-theme="star"],html[data-theme="purple"]) .prize-card-top .ord{color:var(--t-strong)}
+  :is(html[data-theme="star"],html[data-theme="purple"]) .prize-card label.f{color:var(--t-ink-soft)}
+  :is(html[data-theme="star"],html[data-theme="purple"]) .total-line{color:var(--gold2)}
+  :is(html[data-theme="star"],html[data-theme="purple"]) .region-chip{
+    background:rgba(255,255,255,.10);border:1.5px solid var(--line-soft);color:var(--text);
+  }
+  :is(html[data-theme="star"],html[data-theme="purple"]) .region-chip .cnt{color:var(--muted)}
+  :is(html[data-theme="star"],html[data-theme="purple"]) .danger-zone{border-color:rgba(253,164,175,.55)}
+  :is(html[data-theme="star"],html[data-theme="purple"]) .danger-zone .subhead{color:#fda4af}
+  :is(html[data-theme="star"],html[data-theme="purple"]) .backup-row{border-top-color:var(--line-soft)}
+  :is(html[data-theme="star"],html[data-theme="purple"]) #factoryResetBtn{border-color:#be123c;color:#be123c}
+  :is(html[data-theme="star"],html[data-theme="purple"]) .modal-mask{background:var(--t-modal-mask)}
+  :is(html[data-theme="star"],html[data-theme="purple"]) .modal{
+    background:linear-gradient(180deg,var(--t-panel1),var(--t-panel2));
+    border:2px solid var(--line);
+    box-shadow:0 24px 60px rgba(0,0,0,.55),inset 0 0 0 2px rgba(255,255,255,.08);
+  }
+  :is(html[data-theme="star"],html[data-theme="purple"]) .modal p{color:var(--muted)}
+  :is(html[data-theme="star"],html[data-theme="purple"]) .toast{
+    background:var(--t-card1);border:2px solid var(--t-card-border);color:var(--t-ink);
+  }
+  :is(html[data-theme="star"],html[data-theme="purple"]) footer{color:var(--t-footer)}
+  :is(html[data-theme="star"],html[data-theme="purple"]) .theme-card{
+    background:rgba(255,255,255,.07);border-color:var(--line-soft);color:var(--text);
+  }
+  :is(html[data-theme="star"],html[data-theme="purple"]) .theme-card.selected{border-color:var(--gold)}
+  html[data-theme="christmas"] .theme-card{background:rgba(74,5,10,.5);border-color:rgba(255,224,138,.45);color:#fff7e8}
+  html[data-theme="christmas"] .theme-card.selected{border-color:#f5c542}
+
+  /* ---------- participant list: name / region / coach ~1.4×, bold ----------
+     17px → 24px on desktop, full-strength text colour in every theme
+     (classic / christmas / star / purple all keep light text on their dark
+     list background). Row padding grows with the type so the status pill
+     and the 排除／編輯／刪除 buttons keep their own room and never squeeze. */
+  .ptable-wrap{max-height:700px}
+  .ptable th{font-size:20px;font-weight:900;line-height:1.35;padding:15px 16px;white-space:nowrap}
+  .ptable td{padding:16px;line-height:1.35}
+  .ptable .pname-cell,
+  .ptable .pregion-cell,
+  .ptable .pcoach-cell{
+    font-size:24px;font-weight:900;line-height:1.32;letter-spacing:.02em;
+    color:var(--text);overflow-wrap:anywhere;
+  }
+  .ptable .pcoach-cell.muted-cell{color:var(--muted)}
+  /* status pill + row buttons enlarged and bold too, generous touch targets */
+  .ptable .status-pill{font-size:18px;padding:8px 18px;white-space:nowrap;line-height:1.3}
+  .ptable .op-cell{flex-wrap:wrap;align-items:center;gap:10px}
+  .ptable .icon-btn{
+    font-size:18px;font-weight:900;padding:11px 18px;min-height:48px;
+    white-space:nowrap;flex:0 0 auto;border-radius:12px;
+  }
+  .ptable td input[type=text],.ptable td select{
+    font-size:21px;font-weight:800;padding:10px 12px;min-width:0;
+  }
+
+  /* iPad / narrow desktop: still ~1.3×, table fits the panel, no sideways scroll */
+  @media (max-width:1020px){
+    table.ptable{min-width:0}
+    .ptable th{font-size:18px;padding:13px 12px}
+    .ptable td{padding:14px 12px}
+    .ptable .pname-cell,
+    .ptable .pregion-cell,
+    .ptable .pcoach-cell{font-size:22px}
+    .ptable .status-pill{font-size:16.5px;padding:7px 14px}
+    .ptable .icon-btn{font-size:16.5px;padding:10px 14px;min-height:46px}
+    .ptable td input[type=text],.ptable td select{font-size:19px;padding:9px 10px}
+  }
+
+  /* phone: 14px → 19px bold, fixed column shares so nothing overflows;
+     operation buttons stack in their own column at full tap height */
+  @media (max-width:700px){
+    .ptable-wrap{max-height:640px}
+    table.ptable{table-layout:fixed}
+    .ptable th:nth-child(2),.ptable td:nth-child(2){width:24%}
+    .ptable th:nth-child(3),.ptable td:nth-child(3){width:21%}
+    .ptable th:nth-child(4),.ptable td:nth-child(4){width:20%}
+    .ptable th:nth-child(5),.ptable td:nth-child(5){width:19%}
+    .ptable th:nth-child(6),.ptable td:nth-child(6){width:16%}
+    .ptable th{font-size:15px;padding:11px 4px;white-space:normal;line-height:1.3}
+    .ptable td{padding:12px 4px}
+    .ptable .pname-cell,
+    .ptable .pregion-cell,
+    .ptable .pcoach-cell{font-size:19px;letter-spacing:0}
+    .ptable .status-pill{font-size:14px;padding:5px 6px}
+    .ptable .op-cell{flex-direction:column;align-items:stretch;gap:7px}
+    .ptable .icon-btn{font-size:16px;padding:9px 2px;min-height:44px;width:100%}
+    .ptable td input[type=text],.ptable td select{font-size:16.5px;padding:8px 6px}
+  }
+  @media (max-width:380px){
+    .ptable th:nth-child(2),.ptable td:nth-child(2){width:23%}
+    .ptable th:nth-child(3),.ptable td:nth-child(3){width:20%}
+    .ptable th:nth-child(4),.ptable td:nth-child(4){width:18%}
+    .ptable th:nth-child(5),.ptable td:nth-child(5){width:22%}
+    .ptable th:nth-child(6),.ptable td:nth-child(6){width:17%}
+    .ptable .pname-cell,
+    .ptable .pregion-cell,
+    .ptable .pcoach-cell{font-size:18px}
+    .ptable th{font-size:14px}
+    .ptable .status-pill{font-size:13.5px;padding:4px 5px}
+    .ptable .icon-btn{font-size:15px;min-height:42px}
+  }
+
 </style>
 </head>
 <body class="stage-active">
@@ -1182,8 +1914,31 @@
       <path d="M53 2l.9 2.6L56.5 5.5l-2.6.9L53 9l-.9-2.6L49.5 5.5l2.6-.9z" fill="#ffe08a"/>
       <path d="M9 38l.7 2 2 .7-2 .7L9 43.4l-.7-2-2-.7 2-.7z" fill="#ffe08a" opacity=".9"/>
     </symbol>
+    <path id="hollyLeaf" d="M60 62 C44 44 40 24 47 6 C52 14 58 14 60 4 C62 14 68 14 73 6 C80 24 76 44 60 62 Z"/>
+    <symbol id="icon-holly" viewBox="0 0 120 120">
+      <use href="#hollyLeaf" fill="#0f5a34" stroke="#083d22" stroke-width="2" transform="rotate(-52 60 62)"/>
+      <use href="#hollyLeaf" fill="#177a46" stroke="#0b4a2a" stroke-width="2" transform="rotate(52 60 62)"/>
+      <use href="#hollyLeaf" fill="#1e9e5a" stroke="#0b4a2a" stroke-width="2"/>
+      <use href="#hollyLeaf" fill="#14663c" stroke="#083d22" stroke-width="2" transform="rotate(-118 60 62) scale(.92) translate(5 6)"/>
+      <use href="#hollyLeaf" fill="#0f5a34" stroke="#083d22" stroke-width="2" transform="rotate(118 60 62) scale(.92) translate(5 6)"/>
+      <path d="M60 74 C48 66 36 66 28 74 C36 84 50 86 60 80 Z" fill="#f5c542" stroke="#b57e1e" stroke-width="2"/>
+      <path d="M60 74 C72 66 84 66 92 74 C84 84 70 86 60 80 Z" fill="#ffd23f" stroke="#b57e1e" stroke-width="2"/>
+      <path d="M56 80 L48 100 L58 96 L62 104 L64 80 Z" fill="#e0a92e" stroke="#b57e1e" stroke-width="2"/>
+      <circle cx="48" cy="64" r="10" fill="#d9232e" stroke="#8f0f18" stroke-width="2"/>
+      <circle cx="66" cy="58" r="11" fill="#e63946" stroke="#8f0f18" stroke-width="2"/>
+      <circle cx="60" cy="72" r="10" fill="#c1121f" stroke="#8f0f18" stroke-width="2"/>
+      <circle cx="44.5" cy="60.5" r="3" fill="#ffd9d9" opacity=".9"/>
+      <circle cx="62" cy="54" r="3.4" fill="#ffd9d9" opacity=".9"/>
+      <circle cx="56.5" cy="68.5" r="3" fill="#ffb3ab" opacity=".9"/>
+      <path d="M24 22l1.6 4.6 4.6 1.6-4.6 1.6L24 34.4l-1.6-4.6-4.6-1.6 4.6-1.6z" fill="#ffe08a"/>
+      <path d="M98 30l1.3 3.7 3.7 1.3-3.7 1.3L98 40l-1.3-3.7L93 35l3.7-1.3z" fill="#ffe08a" opacity=".9"/>
+    </symbol>
   </defs>
 </svg>
+<div class="holly-corner tl" aria-hidden="true"><svg viewBox="0 0 120 120"><use href="#icon-holly"/></svg></div>
+<div class="holly-corner tr" aria-hidden="true"><svg viewBox="0 0 120 120"><use href="#icon-holly"/></svg></div>
+<div class="holly-corner bl" aria-hidden="true"><svg viewBox="0 0 120 120"><use href="#icon-holly"/></svg></div>
+<div class="holly-corner br" aria-hidden="true"><svg viewBox="0 0 120 120"><use href="#icon-holly"/></svg></div>
 <div class="wrap">
   <header>
     <div class="header-main">
@@ -1286,7 +2041,7 @@
           <button class="btn" id="restoreBtn" type="button">📤 匯入備份還原</button>
           <input type="file" id="restoreFile" accept=".json,application/json" hidden>
         </div>
-        <p class="hint">完整備份包含活動主／副標題、名單（含教練與排除狀態）、獎項、區域與抽獎進度，可帶到活動電腦還原。</p>
+        <p class="hint">完整備份包含風格選擇、活動主／副標題、名單（含教練與排除狀態）、獎項、區域與抽獎進度，可帶到活動電腦還原。</p>
       </section>
 
       <section class="mini-card" aria-label="從 Excel 批次貼上名單">
@@ -1316,6 +2071,40 @@
   <!-- ===== 設定 ===== -->
   <div class="view" id="view-settings">
     <div class="settings-stack">
+      <section class="mini-card" aria-label="風格選擇">
+        <div class="settings-head">
+          <h3>🎨 風格選擇</h3>
+          <span class="badge" id="themeCurrentBadge">目前：經典原版</span>
+        </div>
+        <div class="theme-grid" role="group" aria-label="選擇抽獎軟體風格">
+          <button class="theme-card selected" type="button" data-theme-choice="classic" aria-pressed="true">
+            <span class="theme-swatch sw-classic" aria-hidden="true"></span>
+            <span class="theme-check">✓ 使用中</span>
+            <span class="theme-name">經典原版</span>
+            <span class="theme-desc">深綠底・金色獎金（預設風格）</span>
+          </button>
+          <button class="theme-card" type="button" data-theme-choice="christmas" aria-pressed="false">
+            <span class="theme-swatch sw-christmas" aria-hidden="true"></span>
+            <span class="theme-check">✓ 使用中</span>
+            <span class="theme-name">聖誕紅金</span>
+            <span class="theme-desc">深紅底・冬青紅果・金星光</span>
+          </button>
+          <button class="theme-card" type="button" data-theme-choice="star" aria-pressed="false">
+            <span class="theme-swatch sw-star" aria-hidden="true"></span>
+            <span class="theme-check">✓ 使用中</span>
+            <span class="theme-name">星空藍金</span>
+            <span class="theme-desc">深藍底・金星光・銀藍卡</span>
+          </button>
+          <button class="theme-card" type="button" data-theme-choice="purple" aria-pressed="false">
+            <span class="theme-swatch sw-purple" aria-hidden="true"></span>
+            <span class="theme-check">✓ 使用中</span>
+            <span class="theme-name">紫金晚宴</span>
+            <span class="theme-desc">深紫底・玫瑰金・粉紫卡</span>
+          </button>
+        </div>
+        <p class="hint">點選後立即套用到抽獎主舞台、參賽者名單管理與設定畫面，版面與字體大小不變；選擇會自動保存，下次開啟維持同一風格。完整備份也會包含風格選擇。</p>
+      </section>
+
       <section class="mini-card" aria-label="活動標題設定">
         <div class="settings-head">
           <h3>🏆 活動標題設定</h3>
@@ -1374,7 +2163,7 @@
         <div class="region-chips" id="regionSettings"></div>
         <p class="hint">按小籤上的 × 可刪除區域；該區仍有參賽者時會阻止刪除，請先把該區夥伴移到其他區域或刪除名單後再刪。</p>
         <div class="backup-row">
-          <button class="btn" id="factoryResetBtn" type="button" style="border-color:rgba(230,57,70,.6);color:#ff8b96">⚠️ 恢復出廠設定（回到範例名單與預設獎金）</button>
+          <button class="btn" id="factoryResetBtn" type="button">⚠️ 恢復出廠設定（回到範例名單與預設獎金）</button>
         </div>
       </section>
     </div>
@@ -1403,6 +2192,9 @@ var DEFAULT_EVENT_TITLE = "P-ONE 團隊 體重管理挑戰賽";
 var DEFAULT_EVENT_SUBTITLE = "現金特別獎現場抽獎系統・一次一獎依序揭曉・中獎即排除不重複";
 var DEFAULT_REGIONS = ["台北區","桃園區","樹林區","台中海線","彰化區","彰化二區","台南區","高雄區"];
 var DEMO_DISTRIBUTION = [["台北區",4],["桃園區",3],["樹林區",3],["台中海線",3],["彰化區",4],["彰化二區",2],["台南區",2],["高雄區",3]];
+/* Visual themes: classic is the original deep-green/gold design and the
+   default; the choice is saved in state (localStorage + backup). */
+var THEME_NAMES = {classic:"經典原版", christmas:"聖誕紅金", star:"星空藍金", purple:"紫金晚宴"};
 
 function uid(){ return "id" + Date.now().toString(36) + Math.random().toString(36).slice(2,9); }
 function money(n){ return "$" + Number(n||0).toLocaleString("zh-TW"); }
@@ -1431,6 +2223,7 @@ function normalizeState(s){
   s.eventTitle=(typeof s.eventTitle==="string"&&s.eventTitle.trim())?s.eventTitle.slice(0,60):DEFAULT_EVENT_TITLE;
   s.eventSubtitle=(typeof s.eventSubtitle==="string"&&s.eventSubtitle.trim())?s.eventSubtitle.slice(0,90):DEFAULT_EVENT_SUBTITLE;
   s.winners=s.winners||{};
+  if(!THEME_NAMES[s.theme]) s.theme="classic";
   if(typeof s.soundOn!=="boolean") s.soundOn=true;
   /* Volume is shown as a 0–10 level (default 8, max 10) and stored as
      level/10. Saves from the old percentage slider have no volumeScale
@@ -1495,6 +2288,7 @@ function defaultState(){
     regions: DEFAULT_REGIONS.slice(),
     winners: {},
     currentPrizeId: null,
+    theme: "classic",
     soundOn: true,
     volume: 0.8, /* level 8 of 10 */
     volumeScale: 10,
@@ -1514,6 +2308,28 @@ var state = loadState();
 function save(){
   try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
 }
+
+/* ---------- theme ---------- */
+function applyTheme(){
+  if(!THEME_NAMES[state.theme]) state.theme="classic";
+  document.documentElement.setAttribute("data-theme",state.theme);
+  document.querySelectorAll("[data-theme-choice]").forEach(function(btn){
+    var on=btn.getAttribute("data-theme-choice")===state.theme;
+    btn.classList.toggle("selected",on);
+    btn.setAttribute("aria-pressed",on?"true":"false");
+  });
+  var badge=document.getElementById("themeCurrentBadge");
+  if(badge) badge.textContent="目前："+THEME_NAMES[state.theme];
+}
+document.querySelectorAll("[data-theme-choice]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var theme=btn.getAttribute("data-theme-choice");
+    if(!THEME_NAMES[theme]||theme===state.theme) return;
+    state.theme=theme;
+    save(); applyTheme(); uiConfirm();
+    toast("已切換為「"+THEME_NAMES[theme]+"」風格，並已保存 🎨");
+  });
+});
 
 /* ---------- derived ---------- */
 function winnerPids(){
@@ -2002,7 +2818,12 @@ function confetti(){
   var canvas=document.getElementById("confetti");
   var ctx=canvas.getContext("2d");
   canvas.width=window.innerWidth; canvas.height=window.innerHeight;
-  var colors=["#f5c542","#ffe08a","#12b981","#ffffff","#34d399"];
+  var colors={
+    classic:["#f5c542","#ffe08a","#12b981","#ffffff","#34d399"],
+    christmas:["#f5c542","#ffe08a","#d9232e","#ffffff","#1e9e5a"],
+    star:["#f5c542","#ffe08a","#38bdf8","#ffffff","#93c5fd"],
+    purple:["#e8b4a0","#f6d7c8","#e879f9","#ffffff","#c084fc"]
+  }[state.theme]||["#f5c542","#ffe08a","#12b981","#ffffff","#34d399"];
   var parts=[];
   for(var i=0;i<180;i++){
     parts.push({
@@ -2080,6 +2901,15 @@ function drumNodes(){
 function mixColor(a,b,t){
   return "rgb("+a.map(function(v,i){return Math.round(v+(b[i]-v)*t);}).join(",")+")";
 }
+/* Drum name colours per theme, chosen for projection contrast:
+   far rows -> centre row gradient, plus the winner colour. Classic is
+   light-on-dark-green; the poster themes are dark-on-light-card. */
+var DRUM_COLORS={
+  classic:{far:[201,228,212],center:[255,255,255],winner:"#ffe14d"},
+  christmas:{far:[163,22,30],center:[92,10,14],winner:"#c1121f"},
+  star:{far:[23,68,150],center:[11,42,91],winner:"#92400e"},
+  purple:{far:[109,40,217],center:[67,18,77],winner:"#a21caf"}
+};
 /* Place the 9 pooled rows around float position pos. itemAt(index) returns
    the participant (or null); winnerIndex (optional) forces the gold style. */
 function renderCylinder(pos,vel,itemAt,winnerIndex){
@@ -2109,11 +2939,12 @@ function renderCylinder(pos,vel,itemAt,winnerIndex){
     var dist=Math.min(2,Math.abs(offset));
     var scale=1-0.13*dist;
     node.style.transform="translateY("+y.toFixed(1)+"px) translateZ("+z.toFixed(1)+"px) rotateX("+(-angle).toFixed(2)+"deg) scale("+scale.toFixed(3)+")";
-    node.style.opacity=Math.max(0,Math.pow(1-Math.abs(offset)/2.65,1.25)).toFixed(3);
+    node.style.opacity=Math.max(0,Math.pow(1-Math.abs(offset)/4.2,0.8)).toFixed(3);
     var blur=reduced?0:Math.min(3.4,(vel||0)*0.16)*(0.3+0.7*Math.min(1,Math.abs(offset)));
     node.style.filter=blur>0.15?("blur("+blur.toFixed(2)+"px)"):"";
     var glow=Math.pow(Math.max(0,1-Math.abs(offset)),1.4);
-    node.style.color=isWinner?"#ffe08a":mixColor([201,228,212],[255,224,138],glow);
+    var dc=DRUM_COLORS[state.theme]||DRUM_COLORS.classic;
+    node.style.color=isWinner?dc.winner:mixColor(dc.far,dc.center,glow);
     node.style.zIndex=String(10-Math.round(Math.abs(offset)*2));
   }
 }
@@ -2581,8 +3412,8 @@ function renderPeople(){
       : '<button type="button" class="icon-btn'+(p.excluded?" restore-solid":"")+'" data-toggle-exclude="'+esc(p.id)+'"'+(p.excluded?' title="恢復抽獎資格"':"")+'>'+(p.excluded?"恢復":"排除")+'</button>';
     return '<tr><td class="muted-cell">'+idx+'</td>'+
       '<td class="pname-cell">'+esc(p.name)+'</td>'+
-      '<td>'+esc(p.region)+'</td>'+
-      '<td class="'+(p.coach?"":"muted-cell")+'">'+esc(p.coach||"—")+'</td>'+
+      '<td class="pregion-cell">'+esc(p.region)+'</td>'+
+      '<td class="pcoach-cell'+(p.coach?"":" muted-cell")+'">'+esc(p.coach||"—")+'</td>'+
       '<td>'+status+'</td>'+
       '<td><div class="op-cell">'+toggleBtn+
       '<button type="button" class="icon-btn" data-edit="'+esc(p.id)+'">編輯</button>'+
@@ -2783,6 +3614,7 @@ function renderSound(){
   document.getElementById("volumeIcon").textContent=!state.soundOn||level===0?"🔇":(level<5?"🔉":"🔊");
 }
 function renderAll(){
+  applyTheme();
   renderHeader();
   renderSound();
   renderStats();
@@ -3202,10 +4034,10 @@ document.getElementById("newRegionName").addEventListener("keydown",function(e){
   if(e.key==="Enter") document.getElementById("addRegionBtn").click();
 });
 document.getElementById("factoryResetBtn").addEventListener("click",function(){
-  confirmModal("恢復出廠設定","確定要清掉這台電腦上保存的名單、設定與抽獎進度，回到示範名單狀態嗎？自訂活動標題會保留（可用「恢復預設標題」還原）。此動作無法復原。","恢復出廠",function(){
-    var keepTitle=state.eventTitle, keepSubtitle=state.eventSubtitle;
+  confirmModal("恢復出廠設定","確定要清掉這台電腦上保存的名單、設定與抽獎進度，回到示範名單狀態嗎？自訂活動標題與目前風格會保留。此動作無法復原。","恢復出廠",function(){
+    var keepTitle=state.eventTitle, keepSubtitle=state.eventSubtitle, keepTheme=state.theme;
     state=defaultState();
-    state.eventTitle=keepTitle; state.eventSubtitle=keepSubtitle;
+    state.eventTitle=keepTitle; state.eventSubtitle=keepSubtitle; state.theme=keepTheme;
     drumMode="idle"; lastWin=null;
     save(); renderAll(); toast("已恢復出廠設定");
   });
